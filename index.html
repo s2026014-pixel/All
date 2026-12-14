@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CHB游戏官网 · 官方综合游戏门户</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            chb: {
+              bg: '#080b12',
+              surface: '#0f1623',
+              card: '#131c2e',
+              cardHover: '#19253c',
+              border: '#21304a',
+              accent: '#00f0b5',     // 荧光青主色
+              accentDark: '#00c493',
+              orange: '#ff7a1a',     // 战术橙点缀
+              cyan: '#06b6d4',
+              muted: '#8c9eb8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #080b12;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    /* 战术暗色网格背景 */
+    .bg-tactical-grid {
+      background-image: 
+        linear-gradient(to right, rgba(0, 240, 181, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 181, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080b12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #21304a;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0b5;
+    }
+    /* 隐藏横向滚动条但保留滑动 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-panel {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-tactical-grid min-h-screen flex flex-col pb-20 md:pb-8 selection:bg-chb-accent selection:text-slate-950">
+
+  <!-- ==========================================
+       顶部固定导航栏 (品牌 + 四大分区 + 免登录虚拟代号胶囊)
+       ========================================== -->
+  <header class="sticky top-0 z-40 bg-[#080b12]/90 backdrop-blur-md border-b border-chb-border">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <!-- 左侧品牌标识 -->
+      <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="switchTab('home')">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-chb-accent via-cyan-400 to-chb-orange p-[1.5px] shadow-lg shadow-chb-accent/15">
+          <div class="w-full h-full bg-[#080b12] rounded-[10px] flex items-center justify-center font-black text-chb-accent tracking-tighter text-base sm:text-lg">
+            CHB
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-black text-base sm:text-lg tracking-wide text-white">CHB游戏官网</h1>
+            <span class="hidden sm:inline-block text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-chb-orange/15 text-chb-orange border border-chb-orange/30">PORTAL</span>
+          </div>
+          <p class="text-[10px] text-chb-muted hidden lg:block tracking-wider">CHB TACTICAL GAME HUB</p>
+        </div>
+      </div>
+
+      <!-- 桌面端四大分区导航 -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-chb-surface/95 p-1.5 rounded-xl border border-chb-border">
+        <button onclick="switchTab('home')" data-nav="home" class="nav-btn px-5 py-2 rounded-lg text-sm font-bold transition-all duration-200 flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          主页
+        </button>
+        <button onclick="switchTab('guides')" data-nav="guides" class="nav-btn px-5 py-2 rounded-lg text-sm font-bold transition-all duration-200 flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          攻略
+        </button>
+        <button onclick="switchTab('about')" data-nav="about" class="nav-btn px-5 py-2 rounded-lg text-sm font-bold transition-all duration-200 flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          简介
+        </button>
+        <button onclick="switchTab('mine')" data-nav="mine" class="nav-btn px-5 py-2 rounded-lg text-sm font-bold transition-all duration-200 flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          我的
+        </button>
+      </nav>
+
+      <!-- 右侧免登录虚拟身份胶囊 (支持随时改名) -->
+      <div class="flex items-center gap-2 min-w-0">
+        <div onclick="openRenameModal()" title="点击随时修改您的虚拟指挥官代号"
+             class="group flex items-center gap-2 bg-chb-surface hover:bg-chb-card border border-chb-border hover:border-chb-accent/60 rounded-full pl-2 pr-3 py-1 cursor-pointer transition-all max-w-[190px] sm:max-w-[230px]">
+          <span id="header-avatar-icon" class="w-6 h-6 rounded-full bg-chb-accent/15 text-chb-accent flex items-center justify-center text-xs font-black shrink-0">
+            ⚡
+          </span>
+          <span id="header-nickname" class="text-xs font-bold text-slate-100 group-hover:text-chb-accent truncate">
+            加载中...
+          </span>
+          <span class="text-[10px] text-chb-muted group-hover:text-chb-orange shrink-0 flex items-center gap-0.5" title="修改名字">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端顶部快捷四分区条 -->
+  <div class="md:hidden sticky top-16 z-30 bg-[#080b12]/95 backdrop-blur-md border-b border-chb-border px-3 py-2">
+    <div class="grid grid-cols-4 gap-1.5 bg-chb-surface p-1 rounded-xl border border-chb-border">
+      <button onclick="switchTab('home')" data-nav="home" class="nav-btn py-1.5 rounded-lg text-xs font-bold transition-all text-center">主页</button>
+      <button onclick="switchTab('guides')" data-nav="guides" class="nav-btn py-1.5 rounded-lg text-xs font-bold transition-all text-center">攻略</button>
+      <button onclick="switchTab('about')" data-nav="about" class="nav-btn py-1.5 rounded-lg text-xs font-bold transition-all text-center">简介</button>
+      <button onclick="switchTab('mine')" data-nav="mine" class="nav-btn py-1.5 rounded-lg text-xs font-bold transition-all text-center">我的</button>
+    </div>
+  </div>
+
+  <!-- 主内容区 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 pb-10">
+
+    <!-- ==========================================
+         分区 1：主页 (HOME)
+         ========================================== -->
+    <section id="tab-home" class="tab-section space-y-6 animate-panel">
+      <!-- 视觉主横幅 -->
+      <div class="relative overflow-hidden rounded-2xl border border-chb-border bg-gradient-to-br from-[#10192b] via-[#0c1422] to-[#090e18] p-6 sm:p-9 shadow-2xl">
+        <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-chb-accent/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute right-10 -bottom-24 w-64 h-64 rounded-full bg-chb-orange/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl space-y-3.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-chb-accent/10 border border-chb-accent/30 text-chb-accent text-xs font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-chb-accent animate-ping"></span>
+              <span>免登录即刻畅游 · 本地数据自动云感存档</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+              欢迎回来，<span id="hero-nickname" class="text-chb-accent underline decoration-chb-orange/60 decoration-2 underline-offset-4 cursor-pointer" onclick="openRenameModal()" title="点击修改代号">指挥官</span><br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-chb-cyan">CHB 官方游戏综合门户</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              无需注册账号，系统已为您分配专属虚拟指挥官代号。您的所有攻略收藏、常用站点与浏览足迹均安全存储在本地浏览器中。所有子站点均采用<strong>新标签页独立开启</strong>，绝不中断当前浏览。
+            </p>
+            <div class="pt-1 flex flex-wrap gap-3">
+              <button onclick="switchTab('about')" class="px-5 py-2.5 rounded-xl bg-chb-accent hover:bg-chb-accentDark text-slate-950 font-extrabold text-xs sm:text-sm transition-all shadow-lg shadow-chb-accent/20 flex items-center gap-2">
+                <span>进入站点简介矩阵</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+              <button onclick="switchTab('guides')" class="px-5 py-2.5 rounded-xl bg-chb-card hover:bg-chb-cardHover text-white border border-chb-border font-bold text-xs sm:text-sm transition-all">
+                探索全游攻略库
+              </button>
+            </div>
+          </div>
+
+          <!-- 右侧本地数据速览卡片 -->
+          <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5 lg:w-64 shrink-0">
+            <div onclick="switchTab('mine')" class="bg-chb-bg/80 hover:bg-chb-card border border-chb-border rounded-xl p-3.5 cursor-pointer transition">
+              <div class="text-[11px] text-chb-muted">已收藏攻略</div>
+              <div class="flex items-baseline justify-between mt-1">
+                <span id="home-stat-guides" class="text-xl sm:text-2xl font-black text-chb-accent">0</span>
+                <span class="text-[10px] text-chb-orange font-bold">本地已存 ›</span>
+              </div>
+            </div>
+            <div onclick="switchTab('mine')" class="bg-chb-bg/80 hover:bg-chb-card border border-chb-border rounded-xl p-3.5 cursor-pointer transition">
+              <div class="text-[11px] text-chb-muted">收藏子站点</div>
+              <div class="flex items-baseline justify-between mt-1">
+                <span id="home-stat-sites" class="text-xl sm:text-2xl font-black text-cyan-400">0</span>
+                <span class="text-[10px] text-slate-400">新标签直达 ›</span>
+              </div>
+            </div>
+            <div onclick="openRenameModal()" class="bg-chb-bg/80 hover:bg-chb-card border border-chb-border rounded-xl p-3.5 cursor-pointer transition">
+              <div class="text-[11px] text-chb-muted">指挥官编号</div>
+              <div class="flex items-baseline justify-between mt-1">
+                <span id="home-stat-uid" class="text-sm sm:text-base font-mono font-extrabold text-white truncate">#000000</span>
+                <span class="text-[10px] text-chb-accent font-bold shrink-0">改名 ✎</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 重点游戏传送门 (新标签页打开) -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-chb-accent"></span>
+            重点游戏与站点传送门
+          </h3>
+          <button onclick="switchTab('about')" class="text-xs text-chb-accent hover:underline font-semibold">全部 4 个站点简介 ↗</button>
+        </div>
+        <div id="home-quick-links" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- JS 动态渲染 -->
+        </div>
+      </div>
+
+      <!-- 双栏布局：最新官方公告 + 热门攻略精选 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 最新公告 (7列) -->
+        <div class="lg:col-span-7 bg-chb-card border border-chb-border rounded-2xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 border-b border-chb-border">
+            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-chb-orange"></span>
+              最新官方公告
+            </h3>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button onclick="filterNews('all')" data-news-cat="all" class="news-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-chb-accent text-slate-950">全部</button>
+              <button onclick="filterNews('公告')" data-news-cat="公告" class="news-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-chb-surface text-slate-300 hover:text-white">公告</button>
+              <button onclick="filterNews('活动')" data-news-cat="活动" class="news-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-chb-surface text-slate-300 hover:text-white">活动</button>
+              <button onclick="filterNews('更新')" data-news-cat="更新" class="news-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-chb-surface text-slate-300 hover:text-white">更新</button>
+            </div>
+          </div>
+          <div id="news-list" class="divide-y divide-chb-border/60 mt-1">
+            <!-- JS 填充 -->
+          </div>
+        </div>
+
+        <!-- 热门攻略精选 (5列，带一键收藏) -->
+        <div class="lg:col-span-5 bg-chb-card border border-chb-border rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3.5 border-b border-chb-border">
+              <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-cyan-400"></span>
+                热门攻略精选
+              </h3>
+              <button onclick="switchTab('guides')" class="text-xs text-chb-muted hover:text-chb-accent">更多 ›</button>
+            </div>
+            <div id="home-featured-guides" class="mt-3 space-y-2.5">
+              <!-- JS 填充 -->
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-chb-border/60 text-[11px] text-chb-muted flex items-center justify-between">
+            <span>点击星标即可存入「我的」本地收藏夹</span>
+            <span class="text-chb-accent font-semibold">Auto-Saved</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         分区 2：攻略 (GUIDES)
+         ========================================== -->
+    <section id="tab-guides" class="tab-section hidden space-y-6 animate-panel">
+      <div class="bg-chb-card border border-chb-border rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-black text-white flex items-center gap-2">
+              <span class="w-1.5 h-6 rounded-full bg-chb-accent"></span>
+              CHB 全游攻略资料库
+            </h2>
+            <p class="text-xs sm:text-sm text-chb-muted mt-1">点击卡片查看图文详情，点击「★ 收藏攻略」永久保存在本地「我的」分区</p>
+          </div>
+          <!-- 搜索框 -->
+          <div class="relative w-full sm:w-64">
+            <input type="text" id="guide-search" oninput="renderGuides()" placeholder="搜索攻略标题或关键词..." class="w-full bg-chb-bg border border-chb-border focus:border-chb-accent rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none">
+            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- 攻略分类筛选 -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-4 pt-4 border-t border-chb-border/80">
+          <button onclick="filterGuides('all')" data-guide-cat="all" class="guide-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-chb-accent text-slate-950 whitespace-nowrap">全部攻略</button>
+          <button onclick="filterGuides('新手入门')" data-guide-cat="新手入门" class="guide-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-chb-surface text-slate-300 hover:text-white whitespace-nowrap">新手入门</button>
+          <button onclick="filterGuides('进阶技巧')" data-guide-cat="进阶技巧" class="guide-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-chb-surface text-slate-300 hover:text-white whitespace-nowrap">进阶技巧</button>
+          <button onclick="filterGuides('阵容搭配')" data-guide-cat="阵容搭配" class="guide-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-chb-surface text-slate-300 hover:text-white whitespace-nowrap">阵容搭配</button>
+          <button onclick="filterGuides('版本解析')" data-guide-cat="版本解析" class="guide-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-chb-surface text-slate-300 hover:text-white whitespace-nowrap">版本解析</button>
+        </div>
+      </div>
+
+      <!-- 攻略卡片列表 -->
+      <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS 动态渲染 -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         分区 3：简介 (ABOUT / 子网站独立简介与新标签跳转)
+         ========================================== -->
+    <section id="tab-about" class="tab-section hidden space-y-6 animate-panel">
+      <div class="bg-gradient-to-r from-chb-card to-[#122038] border border-chb-border rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-chb-orange">
+            <span class="w-2 h-2 rounded-full bg-chb-orange"></span>
+            CHB 旗下站点矩阵 · 独立图文档案
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">关联游戏与网站简介</h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            每个站点均配有实机还原封面预览与核心介绍。点击 <span class="text-chb-accent font-bold">「访问站点」</span> 将在<strong>全新标签页</strong>打开，不会覆盖当前官网。
+          </p>
+        </div>
+      </div>
+
+      <!-- 网站卡片列表 -->
+      <div id="sites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JS 动态渲染 -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         分区 4：我的 (MINE / 免登录本地个人档案与收藏夹)
+         ========================================== -->
+    <section id="tab-mine" class="tab-section hidden space-y-6 animate-panel">
+      <!-- 1. 虚拟指挥官身份名片（支持随时改名 & 切换战术徽章） -->
+      <div class="bg-chb-card border border-chb-border rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-56 h-56 bg-chb-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <!-- 可切换的战术头像徽章 -->
+            <div class="relative shrink-0 self-start sm:self-auto">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-chb-accent via-cyan-400 to-chb-orange p-0.5 shadow-lg shadow-chb-accent/15">
+                <div id="mine-avatar-display" class="w-full h-full bg-[#090e18] rounded-[14px] flex items-center justify-center text-3xl sm:text-4xl select-none">
+                  ⚡
+                </div>
+              </div>
+              <span class="absolute -bottom-1.5 -right-1.5 px-1.5 py-0.5 rounded bg-chb-orange text-slate-950 font-black text-[10px]">LOCAL</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 id="mine-nickname" class="text-xl sm:text-2xl font-black text-white tracking-tight">CHB_指挥官</h2>
+                <button onclick="openRenameModal()" class="px-3 py-1 rounded-lg bg-chb-accent/15 hover:bg-chb-accent text-chb-accent hover:text-slate-950 border border-chb-accent/40 text-xs font-extrabold transition-all flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                  <span>修改名字 / 编辑代号</span>
+                </button>
+              </div>
+              <p class="text-xs font-mono text-chb-muted">
+                指挥官 ID：<span id="mine-uid" class="text-slate-200 font-bold">#000000</span> · 身份模式：<span class="text-chb-accent">免登录本地直连</span>
+              </p>
+
+              <!-- 战术徽章选择器 -->
+              <div class="pt-1.5 flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] text-chb-muted">切换战术徽章：</span>
+                <div id="badge-selector" class="flex items-center gap-1.5">
+                  <!-- JS 渲染徽章按钮 -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 本地数据统计面板 -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 lg:w-80 shrink-0">
+            <div class="bg-chb-bg/90 border border-chb-border rounded-xl p-3 text-center">
+              <div id="mine-stat-guides" class="text-xl font-black text-chb-accent">0</div>
+              <div class="text-[11px] text-chb-muted mt-0.5">收藏攻略</div>
+            </div>
+            <div class="bg-chb-bg/90 border border-chb-border rounded-xl p-3 text-center">
+              <div id="mine-stat-sites" class="text-xl font-black text-cyan-400">0</div>
+              <div class="text-[11px] text-chb-muted mt-0.5">收藏站点</div>
+            </div>
+            <div class="bg-chb-bg/90 border border-chb-border rounded-xl p-3 text-center">
+              <div id="mine-stat-history" class="text-xl font-black text-chb-orange">0</div>
+              <div class="text-[11px] text-chb-muted mt-0.5">浏览足迹</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 我收藏的攻略 & 我收藏的站点 双栏收藏夹 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 我收藏的攻略 (7列) -->
+        <div class="lg:col-span-7 bg-chb-card border border-chb-border rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3.5 border-b border-chb-border">
+              <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-chb-accent"></span>
+                我收藏的攻略
+              </h3>
+              <button onclick="switchTab('guides')" class="text-xs font-bold text-chb-accent hover:underline">
+                前往攻略区添加 +
+              </button>
+            </div>
+            <div id="mine-saved-guides" class="mt-3.5 space-y-2.5">
+              <!-- JS 渲染收藏的攻略 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：我收藏的站点 + 最近浏览 + 本地存储管理 (5列) -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- 我收藏的站点 -->
+          <div class="bg-chb-card border border-chb-border rounded-2xl p-5">
+            <div class="flex items-center justify-between pb-3.5 border-b border-chb-border">
+              <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-cyan-400"></span>
+                我收藏的站点
+              </h3>
+              <button onclick="switchTab('about')" class="text-xs font-bold text-cyan-400 hover:underline">
+                站点矩阵 ›
+              </button>
+            </div>
+            <div id="mine-saved-sites" class="mt-3.5 space-y-2.5">
+              <!-- JS 渲染收藏的站点 -->
+            </div>
+          </div>
+
+          <!-- 最近浏览记录 -->
+          <div class="bg-chb-card border border-chb-border rounded-2xl p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-chb-border">
+              <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                <span class="w-1.5 h-4 rounded-full bg-chb-orange"></span>
+                最近阅读足迹
+              </h3>
+              <button onclick="clearHistoryOnly()" class="text-[11px] text-chb-muted hover:text-white">清空足迹</button>
+            </div>
+            <div id="mine-history-list" class="mt-3 space-y-2">
+              <!-- JS 渲染浏览记录 -->
+            </div>
+          </div>
+
+          <!-- 本地缓存安全管理 -->
+          <div class="bg-chb-surface border border-chb-border rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-slate-200">本地存储状态：已实时同步</div>
+              <div class="text-[11px] text-chb-muted mt-0.5">所有数据保存在当前设备浏览器中</div>
+            </div>
+            <button onclick="openResetConfirmModal()" class="shrink-0 px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-bold transition">
+              重置本地数据
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       移动端底部固定四大分区栏
+       ========================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#080b12]/95 backdrop-blur-lg border-t border-chb-border">
+    <div class="grid grid-cols-4 h-16">
+      <button onclick="switchTab('home')" data-nav="home" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[11px] font-bold">主页</span>
+      </button>
+      <button onclick="switchTab('guides')" data-nav="guides" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="text-[11px] font-bold">攻略</span>
+      </button>
+      <button onclick="switchTab('about')" data-nav="about" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        <span class="text-[11px] font-bold">简介</span>
+      </button>
+      <button onclick="switchTab('mine')" data-nav="mine" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        <span class="text-[11px] font-bold">我的</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       弹窗 3：补充/编辑子网站与截图简介 (本地持久化保存)
+       ========================================== -->
+  <div id="add-site-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-chb-card border border-chb-border rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4 animate-panel">
+      <div class="flex items-center justify-between pb-3 border-b border-chb-border">
+        <h3 id="site-modal-heading" class="text-lg font-black text-white">录入新站点与截图简介</h3>
+        <button onclick="closeAddSiteModal()" class="p-1.5 rounded-lg bg-chb-surface text-slate-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <input type="hidden" id="edit-site-id" value="">
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">网站名称 (Link 标题) *</label>
+          <input type="text" id="input-site-name" placeholder="例如：Starwar 星战前线（网页版）" class="w-full bg-chb-bg border border-chb-border focus:border-chb-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">跳转链接 (URL) *</label>
+          <input type="url" id="input-site-url" placeholder="https://..." class="w-full bg-chb-bg border border-chb-border focus:border-chb-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">上传网站截图 (自动压缩保存至本地)</label>
+          <input type="file" id="input-site-img" accept="image/*" onchange="previewUploadedImage(event)" class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-chb-surface file:text-chb-accent hover:file:bg-slate-800">
+          <div id="upload-preview-box" class="hidden mt-2 rounded-xl overflow-hidden border border-chb-border h-36 bg-chb-bg relative">
+            <img id="upload-preview-img" src="" alt="截图预览" class="w-full h-full object-cover">
+            <button type="button" onclick="clearUploadedPreview()" class="absolute top-2 right-2 px-2 py-1 rounded bg-slate-950/85 text-[11px] text-rose-400 font-bold border border-rose-500/40">移除图片</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-300">网站简介 *</label>
+            <button type="button" onclick="autoGenerateDesc()" class="text-[11px] font-bold text-chb-accent hover:underline">✨ 一键生成官方风格简介</button>
+          </div>
+          <textarea id="input-site-desc" rows="3" placeholder="输入该网站的核心玩法、特色功能或定位简介..." class="w-full bg-chb-bg border border-chb-border focus:border-chb-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></textarea>
+        </div>
+      </div>
+
+      <div class="pt-2 flex items-center justify-end gap-3">
+        <button onclick="closeAddSiteModal()" class="px-4 py-2 rounded-xl bg-chb-surface text-slate-300 text-xs font-bold">取消</button>
+        <button onclick="saveNewSite()" class="px-5 py-2 rounded-xl bg-chb-accent hover:bg-chb-accentDark text-slate-950 text-xs font-extrabold">保存并应用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       弹窗 2：公告 / 攻略 图文详情阅读器
+       ========================================== -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-chb-card border border-chb-border rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl animate-panel">
+      <div class="p-5 border-b border-chb-border flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded text-xs font-bold bg-chb-accent/15 text-chb-accent mb-2">标签</span>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-black text-white leading-snug">标题</h3>
+          <p id="modal-meta" class="text-xs text-chb-muted mt-1">信息</p>
+        </div>
+        <button onclick="closeReaderModal()" class="p-2 rounded-lg bg-chb-surface hover:bg-slate-800 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto text-sm text-slate-200 leading-relaxed space-y-3">
+        <!-- 正文内容 -->
+      </div>
+      <div class="p-4 border-t border-chb-border flex items-center justify-between gap-3">
+        <button id="modal-fav-btn" class="hidden px-4 py-2 rounded-xl border text-xs font-extrabold transition flex items-center gap-1.5">
+          ★ 收藏攻略
+        </button>
+        <button onclick="closeReaderModal()" class="ml-auto px-5 py-2 rounded-xl bg-chb-accent text-slate-950 font-extrabold text-xs">
+          关闭阅读
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       弹窗 4：清空本地缓存二次确认框 (不使用 confirm)
+       ========================================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-chb-card border border-rose-500/40 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 animate-panel">
+      <h3 class="text-base font-black text-white flex items-center gap-2">
+        <span class="text-rose-400">⚠️</span>
+        确认重置所有本地数据？
+      </h3>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        此操作将清空当前浏览器中保存的指挥官昵称、收藏的攻略、收藏的站点及阅读足迹，并重新生成一个新的随机虚拟身份。
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button onclick="closeResetConfirmModal()" class="px-4 py-2 rounded-xl bg-chb-surface text-slate-300 text-xs font-bold">取消</button>
+        <button onclick="confirmResetAllData()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局轻提示 Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-chb-card border border-chb-accent/60 text-white text-xs sm:text-sm font-bold shadow-2xl transition-all whitespace-nowrap">
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 本地存储键名与默认基础数据
+    // ==========================================
+    const STORAGE_KEYS = {
+      PROFILE: 'chb_portal_profile_v1',
+      FAV_GUIDES: 'chb_portal_fav_guides_v1',
+      FAV_SITES: 'chb_portal_fav_sites_v1',
+      CUSTOM_SITES: 'chb_portal_custom_sites_v4',
+      SITE_OVERRIDES: 'chb_portal_site_overrides_v4',
+      HISTORY: 'chb_portal_history_v1'
+    };
+
+    const TACTICAL_BADGES = ['⚡', '🛡️', '🎯', '🚀', '🔮', '💠', '🔥', '👑'];
+
+    const CODENAME_PREFIXES = [
+      '夜枭', '星陨', '零号观察者', '苍穹游侠', '幻影猎手',
+      '量子行者', '极光领航', '深空守望', '赤焰先锋', '霜刃战术师',
+      '星河漫步', '天枢统帅', '雷霆突击', '虚空行者', '晨曦破晓'
+    ];
+
+    // 官方公告数据
+    const newsData = [
+      {
+        id: 1,
+        category: '公告',
+        title: 'CHB游戏官网正式收录三大王牌作品：金融 AI 模拟交易、星际战争晋升与宇宙飞船进化 3.0',
+        date: '2026-12-14',
+        hot: true,
+        content: [
+          '各位 CHB 指挥官：',
+          'CHB游戏官网【简介】与【主页】传送门现已完成实机档案收录，正式上线以下四大官方入口：',
+          '1. 【Global Stock Pro AI Simulator - 美股・港股・台股模擬交易】：内置 $50,000+ 仿真资金、三地市场盘面与 DeepSeek AI 智能策略分析面板。',
+          '2. 【星际战争晋升模拟器：从列兵五到最高指挥官（游戏本体）】：直达 index.html，体验从列兵五一路晋升至准将五乃至最高指挥官的硬核太空弹幕与科技树升级。',
+          '3. 【星际战争晋升模拟器：从列兵五到最高指挥官（官方情报站）】：直达 update.html，查阅最新军衔体系调整、高阶战舰编队特权与版本更新日志。',
+          '4. 【星際進化：宇宙飛船進化論 3.0】：驾驶 LV.1 微型侦察艇开启蔚蓝星云边境十大星域远征，强化火力、射速、护盾与磁场解锁超新星脉冲。',
+          '所有站点均采用新标签页独立开启机制，绝不覆盖当前官网。'
+        ]
+      },
+      {
+        id: 2,
+        category: '更新',
+        title: '《星际战争晋升模拟器》官方情报站（update.html）同步发布高阶军衔与轨道轰炸数值说明',
+        date: '2026-12-14',
+        hot: true,
+        content: [
+          '现已将《星际战争晋升模拟器》游戏本体（index.html）与专属官方情报站（update.html）完整接入 CHB 门户。',
+          '情报站内详细收录了高能粒子主炮、超频冷却装填器、多联装平行炮管及轨道轰炸核心等科技树迭代说明，欢迎各位准将与指挥官前往查阅。'
+        ]
+      },
+      {
+        id: 3,
+        category: '活动',
+        title: 'CHB 全游攻略库上新：涵盖 DeepSeek AI 量化波段、列兵晋升路线与星云首领击破秘籍',
+        date: '2026-12-13',
+        hot: false,
+        content: [
+          '前往【攻略】分区即可查看针对《Global Stock Pro AI Simulator》《星际战争晋升模拟器》与《星際進化：宇宙飛船進化論 3.0》的 6 篇深度实战攻略，支持一键收藏至本地【我的】档案。'
+        ]
+      },
+      {
+        id: 4,
+        category: '公告',
+        title: '实机画面预览已上线：支持点击卡片「编辑 / 传截图」随时补充更多高光时刻',
+        date: '2026-12-12',
+        hot: false,
+        content: [
+          '我们已根据最新实机截屏为四大站点定制了高精度界面预览图；您也可以随时点击卡片右上角上传自己的战绩或行情截图并保存在本地。'
+        ]
+      }
+    ];
+
+    // 官方攻略库数据（精准匹配三款游戏实机玩法）
+    const guidesData = [
+      {
+        id: 101,
+        category: '新手入门',
+        title: 'Global Stock Pro AI Simulator 上手指南：三地市场切换与 DeepSeek AI 策略面板解读',
+        author: 'CHB量化投研组',
+        views: '28.4k',
+        difficulty: '入门推荐',
+        summary: '利用 $50,000+ 初始仿真资金玩转美股、港股、台股模拟盘面，学会看懂分时/日K/周K曲线与 AI 智能策略分析给出的建议买点、止损与止盈区间。',
+        content: [
+          '一、熟悉三地市场与仿真账户：进入《Global Stock Pro AI Simulator》后，顶部可自由切换「美股」「港股」「台股」盘面，系统提供 $50,000+ 初始可用现金（Cash）与总净值（Equity）实时核算。',
+          '二、善用底部 AI 智能策略分析：在选定标的（如 NVDA）后，底部的 AI 智能策略分析面板会实时计算「风险评级 / 波动率」「预期短线收益 / 盈亏比」，并给出精确的「建议买点 / 止损」以及「建议卖点（止盈）」参考价位。',
+          '三、合理设置委托与杠杆：右侧下单区支持「买入做多（Buy / Long）」与「沽空做空（Short）」，新手建议先使用 1x（无杠杆）市价单熟悉盘感，待胜率稳定后再尝试杠杆放大收益。'
+        ]
+      },
+      {
+        id: 102,
+        category: '进阶技巧',
+        title: '星际战争晋升模拟器：从列兵五速升准将五的高效军功 XP 与科技树加点顺序',
+        author: '最高指挥官_Zero',
+        views: '23.9k',
+        difficulty: '进阶必读',
+        summary: '深度拆解猎户座边缘星域波次清剿节奏，优先点满多联装平行炮管与超频冷却装填器，合理释放「轨道轰炸」清场提前挑战首领。',
+        content: [
+          '1. 武器输出优先级：在右侧科技升级面板中，建议优先升级「高能粒子主炮」提升单发基础伤害，并尽早将「多联装平行炮管」升至满级（7连发弹道），配合「超频冷却装填器」倾泻密集蓝色脉冲弹幕。',
+          '2. 生存与资源循环：中后期星域战力需求飙升，需同步投资「纳米泰坦合金装甲」与「偏导能量护盾发生器」保证容错率，同时点高「战利品纳米回收仪」掠夺更多星际金币。',
+          '3. 轨道轰炸时机：前 5 波清剿后将开启第 6 波首领决战，当「轨道轰炸核心」显示就绪时，留给高血量精英波次或首领登场瞬间释放，可打出爆发性清屏伤害。'
+        ]
+      },
+      {
+        id: 103,
+        category: '阵容搭配',
+        title: '星際進化：宇宙飛船進化論 3.0 远征攻略：蔚蓝星云边境首领「阿尔法」击破与模块配比',
+        author: '星云领航员',
+        views: '19.7k',
+        difficulty: '策略核心',
+        summary: '从 LV.1 微型侦察艇起步，合理分配星尘强化底部火力、射速、护盾、磁场四大核心模块，快速解锁 Lv.3「超新星脉冲」必杀技。',
+        content: [
+          '一、前期星尘分配策略：刚进入「SECTOR 01 // 蔚藍星雲邊境（第1關）」时，飞船为 LV.1 微型侦察艇（核心装甲 120 / 能量护盾 105）。建议优先用初始星尘提升「火力」与「射速」，确保在首领「星云巡逻机·阿尔法」登场前具备足够清怪效率。',
+          '二、磁场与生存续航：「磁场」模块可大幅扩大星尘与掉落物吸附范围，减少为捡资源而主动撞入弹幕的风险；遇到密集火力时补充「护盾」等级提升护盾上限。',
+          '三、形态选择与超新星脉冲：留意左上角「形态选择」「军械库」与「星域图」入口，当飞船升至 Lv.3 解锁右下角「超新星脉冲」后，即可在危急时刻释放全屏能量波扭转战局。'
+        ]
+      },
+      {
+        id: 104,
+        category: '版本解析',
+        title: '《星际战争晋升模拟器》官方情报站（update.html）版本特权与重生系统全解析',
+        author: 'CHB情报分析站',
+        views: '15.2k',
+        difficulty: '版本前瞻',
+        summary: '汇总官方更新站最新公布的军衔晋升特权（无畏战列舰编制、舰队上限、金币倍率加成）与「重生」系统收益计算。',
+        content: [
+          '通过 CHB【简介】分区即可一键直达《星际战争晋升模拟器》专属官方情报站（update.html），随时查看最新补丁说明。',
+          '随着军衔从「列兵五」晋升至「准将五」及更高阶衔级，指挥官将解锁「无畏战列舰编制（舰队上限 20）」「金币 3.0x 倍率」等强力特权；当推图遇到瓶颈时，点击右下角「重生」即可换取永久全属性加成。'
+        ]
+      },
+      {
+        id: 105,
+        category: '进阶技巧',
+        title: 'Global Stock Pro AI Simulator 高阶实战：做空（Short）对冲与「重新随机 7 天开市」练盘法',
+        author: '华尔街量化喵',
+        views: '12.6k',
+        difficulty: '高阶博弈',
+        summary: '当分时曲线出现单边下跌趋势时如何反手沽空获利？利用「重新随机 7 天开市」功能高频复盘各类极端行情。',
+        content: [
+          '在《Global Stock Pro AI Simulator》中，股价下跌并非只能观望。当均线走弱且 AI 策略提示高位风险时，可切换至「沽空做空（Short）」面板建立空头仓位，在下跌波段中同样斩获高额回报率。',
+          '想快速打磨盘感时，点击顶部「重新随机 7 天开市」即可立即生成全新的随机市场周期，零成本锤炼你的交易纪律。'
+        ]
+      },
+      {
+        id: 106,
+        category: '新手入门',
+        title: '多端操控技巧：《星际战争晋升模拟器》虚拟摇杆、鼠标跟随与自动巡航切换指南',
+        author: 'CHB战术教官',
+        views: '10.8k',
+        difficulty: '实用技巧',
+        summary: '无论是 PC 桌面端鼠标指针跟随，还是移动端左下角虚拟手柄与「自动巡航」挂机刷军功 XP，都能轻松驾驭。',
+        content: [
+          '在桌面浏览器游玩时，直接使用鼠标指针跟随/拖拽战机即可实现像素级精准走位；若在平板或手机端访问，可使用左下角「虚拟手柄」进行顺滑操控。',
+          '在低压力波次刷取军功 XP 与星际金币时，可开启左下角「自动巡航」功能自动索敌作战，遇到第 6 波首领决战前再切回手动微操。'
+        ]
+      }
+    ];
+
+    // 高度还原用户三张实机截屏的 SVG 封面生成器
+    function createThemeCoverSvg(theme, title, subtitle) {
+      let svg = '';
+      if (theme === 'nasdaq-sim') {
+        // 还原截图1：Global Stock Pro AI Simulator 金融终端界面
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+          <defs>
+            <linearGradient id="bgFin" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#080d19"/>
+              <stop offset="100%" stop-color="#0d1526"/>
+            </linearGradient>
+            <linearGradient id="nvdaDrop" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#bgFin)"/>
+          <!-- 顶部栏还原：GLOBAL AI SIM + 美股/港股/台股 + 总净值 $50,105.50 -->
+          <rect x="24" y="18" width="752" height="44" rx="10" fill="#10192c" stroke="#1e2d4a" stroke-width="1.5"/>
+          <text x="38" y="45" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="900">GLOBAL <tspan fill="#38bdf8">AI SIM</tspan></text>
+          <rect x="148" y="28" width="44" height="24" rx="5" fill="#1d4ed8"/>
+          <text x="157" y="44" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold">美股</text>
+          <text x="202" y="44" fill="#94a3b8" font-family="sans-serif" font-size="11" font-weight="bold">港股</text>
+          <text x="236" y="44" fill="#94a3b8" font-family="sans-serif" font-size="11" font-weight="bold">台股</text>
+          <rect x="276" y="28" width="112" height="24" rx="12" fill="#422006" stroke="#eab308" stroke-opacity="0.5"/>
+          <text x="288" y="44" fill="#fde047" font-family="sans-serif" font-size="10" font-weight="bold">重新隨機 7 天開市</text>
+          <text x="530" y="36" fill="#94a3b8" font-family="sans-serif" font-size="10">總淨值 (Equity)</text>
+          <text x="530" y="53" fill="#ffffff" font-family="monospace" font-size="15" font-weight="900">$50,105.50</text>
+          <text x="678" y="36" fill="#94a3b8" font-family="sans-serif" font-size="10">總報酬率</text>
+          <text x="678" y="53" fill="#10b981" font-family="monospace" font-size="14" font-weight="bold">+0.21%</text>
+
+          <!-- 左侧 NVDA $137.24 分时折线图卡片 -->
+          <rect x="24" y="74" width="452" height="240" rx="12" fill="#0f172a" stroke="#1e2d4a" stroke-width="1.5"/>
+          <text x="42" y="104" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="900">NVDA</text>
+          <text x="106" y="104" fill="#64748b" font-family="sans-serif" font-size="11">NVIDIA Corp.</text>
+          <text x="184" y="104" fill="#ffffff" font-family="monospace" font-size="18" font-weight="bold">$137.24</text>
+          <rect x="266" y="88" width="48" height="20" rx="4" fill="#881337"/>
+          <text x="272" y="102" fill="#fda4af" font-family="monospace" font-size="11" font-weight="bold">-0.91%</text>
+          <rect x="364" y="87" width="34" height="20" rx="4" fill="#2563eb"/>
+          <text x="370" y="101" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="bold">分時</text>
+          <text x="406" y="101" fill="#94a3b8" font-family="sans-serif" font-size="10">日K 週K</text>
+          <!-- 红色分时曲线 -->
+          <path d="M 42 205 Q 95 165, 145 215 T 245 170 T 345 190 T 435 160 L 456 275 L 456 294 L 42 294 Z" fill="url(#nvdaDrop)"/>
+          <path d="M 42 205 Q 95 165, 145 215 T 245 170 T 345 190 T 435 160 L 456 275" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="456" cy="275" r="4.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+
+          <!-- 右侧 买入做多 / 沽空做空 下单面板 -->
+          <rect x="490" y="74" width="286" height="240" rx="12" fill="#0f172a" stroke="#1e2d4a" stroke-width="1.5"/>
+          <text x="508" y="104" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="900">NVDA</text>
+          <text x="682" y="104" fill="#ffffff" font-family="monospace" font-size="16" font-weight="bold">$137.24</text>
+          <rect x="508" y="120" width="122" height="30" rx="6" fill="#10b981"/>
+          <text x="522" y="139" fill="#041014" font-family="sans-serif" font-size="11" font-weight="900">買入做多 (Long)</text>
+          <rect x="638" y="120" width="120" height="30" rx="6" fill="#1e293b"/>
+          <text x="652" y="139" fill="#94a3b8" font-family="sans-serif" font-size="11" font-weight="bold">沽空做空 (Short)</text>
+          <rect x="508" y="164" width="250" height="28" rx="6" fill="#090e1a" stroke="#1e2d4a"/>
+          <text x="520" y="182" fill="#cbd5e1" font-family="sans-serif" font-size="11">市價單 (Market) · 1x 無槓桿</text>
+          <rect x="508" y="204" width="250" height="30" rx="6" fill="#090e1a" stroke="#1e2d4a"/>
+          <text x="520" y="223" fill="#ffffff" font-family="monospace" font-size="12" font-weight="bold">交易股數：50 股</text>
+          <rect x="508" y="250" width="250" height="36" rx="8" fill="#10b981"/>
+          <text x="605" y="273" fill="#041014" font-family="sans-serif" font-size="13" font-weight="900">確認下單</text>
+
+          <!-- 底部 AI 智能策略分析栏 -->
+          <rect x="24" y="326" width="752" height="104" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1.5"/>
+          <text x="42" y="352" fill="#fde047" font-family="sans-serif" font-size="12" font-weight="bold">✨ AI 智能策略分析 (NVDA)</text>
+          <rect x="215" y="336" width="128" height="22" rx="5" fill="#1e293b"/>
+          <text x="225" y="351" fill="#e2e8f0" font-family="sans-serif" font-size="10">DeepSeek (香港直連)</text>
+          <rect x="42" y="366" width="168" height="50" rx="8" fill="#090e1a"/>
+          <text x="52" y="384" fill="#94a3b8" font-family="sans-serif" font-size="10">風險評級 / 波動率</text>
+          <text x="52" y="404" fill="#10b981" font-family="sans-serif" font-size="12" font-weight="bold">中低風險 (年化約 26%)</text>
+          <rect x="222" y="366" width="172" height="50" rx="8" fill="#090e1a"/>
+          <text x="232" y="384" fill="#94a3b8" font-family="sans-serif" font-size="10">預期短線收益 / 盈虧比</text>
+          <text x="232" y="404" fill="#10b981" font-family="sans-serif" font-size="12" font-weight="bold">+4.50% (盈虧比 1:1.14)</text>
+          <rect x="406" y="366" width="186" height="50" rx="8" fill="#090e1a"/>
+          <text x="416" y="384" fill="#94a3b8" font-family="sans-serif" font-size="10">建議買點 / 止損</text>
+          <text x="416" y="404" fill="#fde047" font-family="monospace" font-size="11" font-weight="bold">$135.18~$136.69 / $131.8</text>
+          <rect x="604" y="366" width="154" height="50" rx="8" fill="#090e1a"/>
+          <text x="614" y="384" fill="#94a3b8" font-family="sans-serif" font-size="10">建議賣點 (止盈)</text>
+          <text x="614" y="404" fill="#fb7185" font-family="monospace" font-size="13" font-weight="bold">$143.42</text>
+        </svg>`;
+      } else if (theme === 'starwar-game') {
+        // 还原截图3：星际战争晋升模拟器：从列兵五到最高指挥官（游戏本体）
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+          <defs>
+            <linearGradient id="bgRankGame" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#070a14"/>
+              <stop offset="100%" stop-color="#11162b"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#bgRankGame)"/>
+          <!-- 顶部军衔与战力信息栏：准将五 COMMODORE V / 星际金币 147.5K / 总战力 4.23M -->
+          <rect x="20" y="16" width="760" height="48" rx="10" fill="#111827" stroke="#26334d" stroke-width="1.5"/>
+          <rect x="32" y="24" width="32" height="32" rx="6" fill="#1d4ed8"/>
+          <text x="41" y="45" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="900">🎖️</text>
+          <text x="74" y="39" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="900">准将五 <tspan fill="#38bdf8" font-size="11">COMMODORE V</tspan></text>
+          <rect x="74" y="46" width="130" height="6" rx="3" fill="#1e293b"/>
+          <rect x="74" y="46" width="52" height="6" rx="3" fill="#38bdf8"/>
+          <rect x="335" y="23" width="118" height="34" rx="8" fill="#0b1120" stroke="#1e293b"/>
+          <text x="348" y="37" fill="#94a3b8" font-family="sans-serif" font-size="9">星际金币</text>
+          <text x="348" y="51" fill="#ffffff" font-family="monospace" font-size="13" font-weight="bold">147.5K</text>
+          <rect x="462" y="23" width="112" height="34" rx="8" fill="#0b1120" stroke="#1e293b"/>
+          <text x="475" y="37" fill="#94a3b8" font-family="sans-serif" font-size="9">总战力</text>
+          <text x="475" y="51" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold">4.23M</text>
+          <rect x="584" y="23" width="184" height="34" rx="8" fill="#1e1b4b" stroke="#6366f1" stroke-opacity="0.5"/>
+          <text x="596" y="37" fill="#a5b4fc" font-family="sans-serif" font-size="9">第5战区·猎户座边缘星域核心</text>
+          <text x="596" y="51" fill="#ffffff" font-family="monospace" font-size="12" font-weight="bold">WAVE 1/5 (0/8)</text>
+
+          <!-- 左侧太空弹幕战区 -->
+          <rect x="20" y="76" width="445" height="310" rx="12" fill="#090c17" stroke="#26334d" stroke-width="1.5"/>
+          <rect x="275" y="84" width="180" height="34" rx="8" fill="#271c10" stroke="#f59e0b" stroke-opacity="0.5"/>
+          <text x="285" y="99" fill="#fde047" font-family="sans-serif" font-size="9" font-weight="bold">🚀 战舰已升空！当前军衔：列兵五</text>
+          <text x="285" y="111" fill="#cbd5e1" font-family="sans-serif" font-size="8">请用鼠标或摇杆操纵！</text>
+          <!-- 蓝色玩家战机与多列蓝色激光阵列 -->
+          <circle cx="92" cy="215" r="28" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+          <polygon points="116,215 74,198 84,215 74,232" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+          <!-- 密集竖排蓝色激光弹幕 -->
+          <g fill="#38bdf8">
+            <rect x="138" y="182" width="12" height="5" rx="2"/><rect x="138" y="193" width="12" height="5" rx="2"/><rect x="138" y="204" width="12" height="5" rx="2"/><rect x="138" y="215" width="12" height="5" rx="2"/><rect x="138" y="226" width="12" height="5" rx="2"/><rect x="138" y="237" width="12" height="5" rx="2"/>
+            <rect x="182" y="182" width="12" height="5" rx="2"/><rect x="182" y="193" width="12" height="5" rx="2"/><rect x="182" y="204" width="12" height="5" rx="2"/><rect x="182" y="215" width="12" height="5" rx="2"/><rect x="182" y="226" width="12" height="5" rx="2"/><rect x="182" y="237" width="12" height="5" rx="2"/>
+            <rect x="226" y="182" width="12" height="5" rx="2"/><rect x="226" y="193" width="12" height="5" rx="2"/><rect x="226" y="204" width="12" height="5" rx="2"/><rect x="226" y="215" width="12" height="5" rx="2"/><rect x="226" y="226" width="12" height="5" rx="2"/><rect x="226" y="237" width="12" height="5" rx="2"/>
+            <rect x="270" y="182" width="12" height="5" rx="2"/><rect x="270" y="193" width="12" height="5" rx="2"/><rect x="270" y="204" width="12" height="5" rx="2"/><rect x="270" y="215" width="12" height="5" rx="2"/><rect x="270" y="226" width="12" height="5" rx="2"/><rect x="270" y="237" width="12" height="5" rx="2"/>
+            <rect x="314" y="182" width="12" height="5" rx="2"/><rect x="314" y="193" width="12" height="5" rx="2"/><rect x="314" y="204" width="12" height="5" rx="2"/><rect x="314" y="215" width="12" height="5" rx="2"/><rect x="314" y="226" width="12" height="5" rx="2"/><rect x="314" y="237" width="12" height="5" rx="2"/>
+          </g>
+          <!-- 右侧紫色敌舰 -->
+          <polygon points="418,295 448,282 440,295 448,308" fill="#c084fc" stroke="#ffffff" stroke-width="1"/>
+          <rect x="418" y="272" width="28" height="4" rx="2" fill="#f43f5e"/>
+          <!-- 虚拟摇杆与轨道轰炸按钮 -->
+          <circle cx="64" cy="316" r="24" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+          <circle cx="72" cy="316" r="11" fill="#38bdf8"/>
+          <rect x="342" y="346" width="110" height="28" rx="14" fill="#f59e0b"/>
+          <text x="355" y="364" fill="#090d14" font-family="sans-serif" font-size="11" font-weight="900">⚡ 轨道轰炸 (就绪)</text>
+
+          <!-- 右侧科技树升级面板 -->
+          <rect x="478" y="76" width="302" height="310" rx="12" fill="#0f172a" stroke="#26334d" stroke-width="1.5"/>
+          <rect x="490" y="88" width="278" height="48" rx="8" fill="#131c31" stroke="#1e293b"/>
+          <text x="524" y="108" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold">高能粒子主炮 <tspan fill="#38bdf8">LV.26</tspan></text>
+          <text x="524" y="124" fill="#94a3b8" font-family="sans-serif" font-size="9">提升单发激光/等离子主炮基础伤害</text>
+          <rect x="698" y="98" width="60" height="26" rx="13" fill="#1e293b"/>
+          <text x="710" y="115" fill="#cbd5e1" font-family="monospace" font-size="10" font-weight="bold">812.4K</text>
+
+          <rect x="490" y="144" width="278" height="48" rx="8" fill="#131c31" stroke="#1e293b"/>
+          <text x="524" y="164" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold">超频冷却装填器 <tspan fill="#38bdf8">LV.21</tspan></text>
+          <text x="524" y="180" fill="#94a3b8" font-family="sans-serif" font-size="9">大幅缩短主武器射击间隔，倾泻弹幕</text>
+          <rect x="698" y="154" width="60" height="26" rx="13" fill="#1e293b"/>
+          <text x="710" y="171" fill="#cbd5e1" font-family="monospace" font-size="10" font-weight="bold">658.0K</text>
+
+          <rect x="490" y="200" width="278" height="48" rx="8" fill="#131c31" stroke="#1e293b"/>
+          <text x="524" y="220" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold">多联装平行炮管 <tspan fill="#38bdf8">LV.7</tspan></text>
+          <text x="524" y="236" fill="#94a3b8" font-family="sans-serif" font-size="9">增加正前方同时发射的弹道数量 (最高7连发)</text>
+          <rect x="704" y="210" width="54" height="26" rx="13" fill="#1e293b"/>
+          <text x="714" y="227" fill="#64748b" font-family="sans-serif" font-size="10" font-weight="bold">已满级</text>
+
+          <rect x="490" y="256" width="278" height="48" rx="8" fill="#131c31" stroke="#1e293b"/>
+          <text x="524" y="276" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold">纳米泰坦合金装甲 <tspan fill="#38bdf8">LV.19</tspan></text>
+          <text x="524" y="292" fill="#94a3b8" font-family="sans-serif" font-size="9">大幅提高座驾最大装甲耐久度</text>
+          <rect x="702" y="266" width="56" height="26" rx="13" fill="#f59e0b"/>
+          <text x="713" y="283" fill="#090d14" font-family="monospace" font-size="10" font-weight="900">40.1K</text>
+
+          <rect x="490" y="312" width="278" height="58" rx="8" fill="#131c31" stroke="#f59e0b" stroke-opacity="0.4"/>
+          <text x="524" y="334" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold">轨道轰炸核心 <tspan fill="#f59e0b">LV.15</tspan></text>
+          <text x="524" y="352" fill="#94a3b8" font-family="sans-serif" font-size="9">伤害 554.3Kx 火力 · 冷却 16s</text>
+          <rect x="708" y="324" width="58" height="28" rx="14" fill="#9333ea"/>
+          <text x="720" y="342" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold">🚀 重生</text>
+
+          <!-- 底部特权说明条 -->
+          <rect x="20" y="396" width="760" height="38" rx="8" fill="#0b1120" stroke="#1e293b"/>
+          <text x="34" y="419" fill="#fde047" font-family="sans-serif" font-size="11" font-weight="bold">当前特权：解锁无畏战列舰编制 · 舰队上限 20 · 金币 3.0x · 本阶全属性加成 +0%</text>
+        </svg>`;
+      } else if (theme === 'starwar-update') {
+        // 星际战争晋升模拟器 · 官方情报更新站封面
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+          <defs>
+            <linearGradient id="bgRankWeb" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#070c1c"/>
+              <stop offset="55%" stop-color="#0f1d3b"/>
+              <stop offset="100%" stop-color="#171033"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#bgRankWeb)"/>
+          <!-- 军衔晋升阶梯展示卡片 -->
+          <rect x="445" y="54" width="310" height="340" rx="14" fill="#0c152b" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.6"/>
+          <text x="468" y="88" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">RANK PROGRESSION // UPDATE LOG</text>
+          <rect x="468" y="106" width="264" height="46" rx="8" fill="#132142" stroke="#1e3a8a"/>
+          <text x="484" y="126" fill="#94a3b8" font-family="sans-serif" font-size="11">INITIAL RANK · 初始军衔</text>
+          <text x="484" y="143" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">列兵五 (PRIVATE V)</text>
+          <text x="600" y="172" fill="#38bdf8" font-family="sans-serif" font-size="14" font-weight="bold">▼</text>
+          <rect x="468" y="182" width="264" height="46" rx="8" fill="#132142" stroke="#38bdf8" stroke-opacity="0.5"/>
+          <text x="484" y="202" fill="#38bdf8" font-family="sans-serif" font-size="11">COMMANDER TIER · 舰队统帅</text>
+          <text x="484" y="219" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">准将五 (COMMODORE V)</text>
+          <text x="600" y="248" fill="#f59e0b" font-family="sans-serif" font-size="14" font-weight="bold">▼</text>
+          <rect x="468" y="258" width="264" height="52" rx="8" fill="#271c10" stroke="#f59e0b"/>
+          <text x="484" y="279" fill="#fde047" font-family="sans-serif" font-size="11" font-weight="bold">SUPREME RANK · 终极目标</text>
+          <text x="484" y="298" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="900">最高指挥官 (SUPREME COMMANDER)</text>
+          <text x="468" y="344" fill="#cbd5e1" font-family="sans-serif" font-size="11">• 无畏战列舰编制与舰队上限扩容</text>
+          <text x="468" y="366" fill="#cbd5e1" font-family="sans-serif" font-size="11">• 轨道轰炸核心与粒子主炮版本平衡日志</text>
+
+          <rect x="44" y="64" width="212" height="28" rx="6" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.6"/>
+          <text x="60" y="83" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="bold">OFFICIAL UPDATE PORTAL</text>
+          <text x="44" y="154" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="900">星际战争晋升模拟器</text>
+          <text x="44" y="196" fill="#38bdf8" font-family="sans-serif" font-size="22" font-weight="800">从列兵五到最高指挥官</text>
+          <text x="44" y="240" fill="#94a3b8" font-family="sans-serif" font-size="14">专属官方情报站与版本更新公告</text>
+          <text x="44" y="272" fill="#64748b" font-family="monospace" font-size="13">s2026014-pixel.github.io/Starwar/update.html</text>
+          <rect x="44" y="336" width="224" height="40" rx="10" fill="#38bdf8"/>
+          <text x="68" y="361" fill="#041014" font-family="sans-serif" font-size="14" font-weight="900">查阅官方更新日志 ↗</text>
+        </svg>`;
+      } else {
+        // 还原截图2：星際進化：宇宙飛船進化論 3.0
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+          <defs>
+            <linearGradient id="bgEvo" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#070c18"/>
+              <stop offset="55%" stop-color="#0c1528"/>
+              <stop offset="100%" stop-color="#070b14"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#bgEvo)"/>
+          <!-- 星空粒子 -->
+          <circle cx="95" cy="145" r="2" fill="#fff"/><circle cx="215" cy="240" r="2.2" fill="#fff"/>
+          <circle cx="330" cy="295" r="1.5" fill="#94a3b8"/><circle cx="545" cy="215" r="2" fill="#fff"/>
+          <circle cx="670" cy="275" r="2.5" fill="#fff"/><circle cx="725" cy="150" r="1.5" fill="#38bdf8"/>
+
+          <!-- 左上角 LV.1 微型偵察艇 状态卡片 -->
+          <rect x="24" y="22" width="290" height="68" rx="12" fill="#0f172a" stroke="#1e3a8a" stroke-width="1.5"/>
+          <text x="38" y="45" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold">LV.1 <tspan fill="#ffffff" font-family="sans-serif">微型偵察艇</tspan></text>
+          <rect x="138" y="32" width="54" height="17" rx="4" fill="#1e293b"/>
+          <text x="145" y="44" fill="#94a3b8" font-family="sans-serif" font-size="9">標準均衡</text>
+          <text x="262" y="45" fill="#94a3b8" font-family="monospace" font-size="11">0 / 350</text>
+          <text x="38" y="65" fill="#94a3b8" font-family="sans-serif" font-size="9">核心裝甲 <tspan fill="#10b981" font-family="monospace">120/120</tspan></text>
+          <rect x="38" y="71" width="124" height="5" rx="2.5" fill="#10b981"/>
+          <text x="174" y="65" fill="#94a3b8" font-family="sans-serif" font-size="9">能量護盾 <tspan fill="#38bdf8" font-family="monospace">105/105</tspan></text>
+          <rect x="174" y="71" width="124" height="5" rx="2.5" fill="#38bdf8"/>
+
+          <!-- 右上角 STAGE 1/10 蔚藍星雲邊境 / 星塵 20 / 戰績積分 0 -->
+          <rect x="556" y="22" width="220" height="60" rx="12" fill="#0f172a" stroke="#1e3a8a" stroke-width="1.5"/>
+          <text x="572" y="42" fill="#fde047" font-family="monospace" font-size="10" font-weight="bold">STAGE 1 / 10</text>
+          <text x="572" y="62" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="900">蔚藍星雲邊境</text>
+          <text x="676" y="42" fill="#94a3b8" font-family="sans-serif" font-size="10">星塵</text>
+          <text x="672" y="62" fill="#fde047" font-family="monospace" font-size="13" font-weight="bold">✦ 20</text>
+          <text x="724" y="42" fill="#94a3b8" font-family="sans-serif" font-size="10">戰績積分</text>
+          <text x="742" y="62" fill="#ffffff" font-family="monospace" font-size="13" font-weight="bold">0</text>
+
+          <!-- 第二排功能按钮：形態選擇 / 軍械庫 / 星域圖 / 競技場 -->
+          <rect x="24" y="100" width="76" height="28" rx="8" fill="#131c31" stroke="#26334d"/>
+          <text x="34" y="118" fill="#cbd5e1" font-family="sans-serif" font-size="10" font-weight="bold">🛸 形態選擇</text>
+          <rect x="108" y="100" width="68" height="28" rx="8" fill="#131c31" stroke="#26334d"/>
+          <text x="118" y="118" fill="#cbd5e1" font-family="sans-serif" font-size="10" font-weight="bold">🔫 軍械庫</text>
+          <rect x="184" y="100" width="68" height="28" rx="8" fill="#131c31" stroke="#26334d"/>
+          <text x="194" y="118" fill="#cbd5e1" font-family="sans-serif" font-size="10" font-weight="bold">🗺️ 星域圖</text>
+
+          <!-- 中央关卡提示横幅：SECTOR 01 // STAGE 1/10 遠征開始：蔚藍星雲邊境（第1關） -->
+          <rect x="225" y="102" width="350" height="72" rx="14" fill="#0d1424" stroke="#eab308" stroke-opacity="0.7" stroke-width="1.5"/>
+          <text x="330" y="123" fill="#fde047" font-family="monospace" font-size="10" font-weight="bold">SECTOR 01 // STAGE 1/10</text>
+          <text x="276" y="147" fill="#ffffff" font-family="sans-serif" font-size="17" font-weight="900">遠征開始：蔚藍星雲邊境（第1關）</text>
+          <text x="292" y="164" fill="#94a3b8" font-family="sans-serif" font-size="10">擊敗本關首領「星雲巡邏機·阿爾法」即可晉級下一關！</text>
+
+          <!-- 飞船发射白色与金色能量弹幕 -->
+          <rect x="397" y="232" width="6" height="36" rx="3" fill="#ffffff"/>
+          <rect x="294" y="275" width="7" height="32" rx="3.5" transform="rotate(-14 294 275)" fill="#fde047"/>
+          <rect x="312" y="270" width="7" height="32" rx="3.5" transform="rotate(-14 312 270)" fill="#fde047"/>
+          <rect x="330" y="265" width="7" height="32" rx="3.5" transform="rotate(-14 330 265)" fill="#fde047"/>
+
+          <!-- 底部侦察艇与紫色能量护盾环 -->
+          <ellipse cx="400" cy="356" rx="32" ry="14" fill="#a855f7" fill-opacity="0.22" stroke="#c084fc" stroke-width="2"/>
+          <polygon points="400,330 416,364 400,356 384,364" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+
+          <!-- 底部四大模块升级槽：火力 / 射速 / 護盾 / 磁場 + 超新星脈衝 -->
+          <rect x="24" y="384" width="142" height="48" rx="10" fill="#0f172a" stroke="#1e293b"/>
+          <text x="38" y="405" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="bold">🔥 火力 <tspan fill="#94a3b8" font-size="10">Lv.1</tspan></text>
+          <text x="38" y="422" fill="#fde047" font-family="monospace" font-size="11" font-weight="bold">✦ 15</text>
+
+          <rect x="176" y="384" width="142" height="48" rx="10" fill="#0f172a" stroke="#1e293b"/>
+          <text x="190" y="405" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="bold">⚡ 射速 <tspan fill="#94a3b8" font-size="10">Lv.1</tspan></text>
+          <text x="190" y="422" fill="#fde047" font-family="monospace" font-size="11" font-weight="bold">✦ 15</text>
+
+          <rect x="328" y="384" width="142" height="48" rx="10" fill="#0f172a" stroke="#1e293b"/>
+          <text x="342" y="405" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="bold">🛡️ 護盾 <tspan fill="#94a3b8" font-size="10">Lv.1</tspan></text>
+          <text x="342" y="422" fill="#fde047" font-family="monospace" font-size="11" font-weight="bold">✦ 15</text>
+
+          <rect x="480" y="384" width="142" height="48" rx="10" fill="#0f172a" stroke="#1e293b"/>
+          <text x="494" y="405" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="bold">🧲 磁場 <tspan fill="#94a3b8" font-size="10">Lv.1</tspan></text>
+          <text x="494" y="422" fill="#fde047" font-family="monospace" font-size="11" font-weight="bold">✦ 15</text>
+
+          <rect x="634" y="384" width="142" height="48" rx="10" fill="#131826" stroke="#334155"/>
+          <text x="652" y="405" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="bold">💥 超新星脈衝</text>
+          <text x="676" y="422" fill="#64748b" font-family="sans-serif" font-size="10">Lv.3 解鎖</text>
+        </svg>`;
+      }
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // 根据三张实机截图与官方描述生成的四大正式站点档案
+    const defaultSitesData = [
+      {
+        id: 'site-global-stock-pro',
+        name: 'Global Stock Pro AI Simulator - 美股・港股・台股模擬交易',
+        url: 'https://g66rbptvbc-alt.github.io/Nasdaq-tracker/',
+        tag: '金融模擬 · AI 策略交易',
+        description: '支持美股、港股、台股三地市场模拟盘面，内置 $50,000+ 初始仿真资金、实时分时/日K/周K走势图、做多（Buy/Long）与沽空（Short）杠杆委托下单，更独家搭载 DeepSeek AI 智能策略分析面板（提供风险波动率评级、预期短线收益盈亏比与建议买卖止损点）及全球排行榜。',
+        screenshot: createThemeCoverSvg('nasdaq-sim', 'Global Stock Pro AI Simulator', '美股・港股・台股模擬交易')
+      },
+      {
+        id: 'site-starwar-game',
+        name: '星际战争晋升模拟器：从列兵五到最高指挥官（游戏本体）',
+        url: 'https://s2026014-pixel.github.io/Starwar/index.html',
+        tag: '星際射擊 · 軍銜晉升本體',
+        description: '硬核科幻弹幕射击与军衔晋升模拟游戏。玩家将从「列兵五」一路积攒军功 XP 晋升至「准将五」乃至「最高指挥官」，在猎户座边缘星域迎战波次敌舰与首领；支持鼠标拖拽/虚拟摇杆/实体手柄操控，提供高能粒子主炮、超频冷却装填器、多联装平行炮管、纳米泰坦装甲及毁灭级「轨道轰炸」核心等深度科技树升级与重生系统。',
+        screenshot: createThemeCoverSvg('starwar-game', '星际战争晋升模拟器：从列兵五到最高指挥官', 'Starwar/index.html')
+      },
+      {
+        id: 'site-starwar-update',
+        name: '星际战争晋升模拟器：从列兵五到最高指挥官（官方情报站）',
+        url: 'https://s2026014-pixel.github.io/Starwar/update.html',
+        tag: '官方門戶 · 版本更新公告',
+        description: '《星际战争晋升模拟器》专属官方更新日志与版本情报站，汇总最新军衔晋升体系调整、高阶无畏战列舰编队特权说明、武器数值平衡补丁、重生系统规则与后续开发路线图。',
+        screenshot: createThemeCoverSvg('starwar-update', '星际战争晋升模拟器 · 官方情报站', 'Starwar/update.html')
+      },
+      {
+        id: 'site-star-evolution',
+        name: '星際進化：宇宙飛船進化論 3.0',
+        url: 'https://kammingkwok991-lab.github.io/123456/',
+        tag: '太空進化 · 關卡遠征射擊',
+        description: '融合战舰养成与星域闯关的太空射击进化游戏。玩家从「LV.1 微型侦察艇」起步，闯荡「蔚蓝星云边境」等十大星域关卡，击败「星云巡逻机·阿尔法」等首领获取星尘与战绩积分；战斗中可实时强化火力、射速、护盾、磁场四大核心模块，解锁「超新星脉冲」必杀技与多种战舰进化形态。',
+        screenshot: createThemeCoverSvg('star-evo', '星際進化：宇宙飛船進化論 3.0', 'kammingkwok991-lab.github.io/123456/')
+      }
+    ];
+
+    // ==========================================
+    // 2. 运行时状态与 localStorage 读写引擎
+    // ==========================================
+    let userProfile = null;
+    let favoriteGuideIds = [];
+    let favoriteSiteIds = [];
+    let customSites = [];
+    let siteOverrides = {}; // 存储对预置站点的本地编辑（名称/简介/实机截图）
+    let readHistory = []; // { id, type: 'guide'|'news', title, time }
+
+    let currentTab = 'home';
+    let currentNewsCat = 'all';
+    let currentGuideCat = 'all';
+    let uploadedImageDataUrl = '';
+
+    // 生成随机虚拟指挥官代号
+    function generateRandomCodename() {
+      const prefix = CODENAME_PREFIXES[Math.floor(Math.random() * CODENAME_PREFIXES.length)];
+      const num = Math.floor(100 + Math.random() * 900); // 100~999
+      return `CHB_${prefix}${num}`;
+    }
+
+    // 初始化或读取本地用户档案
+    function initLocalState() {
+      try {
+        const savedProfile = localStorage.getItem(STORAGE_KEYS.PROFILE);
+        if (savedProfile) {
+          userProfile = JSON.parse(savedProfile);
+        } else {
+          userProfile = {
+            nickname: generateRandomCodename(),
+            uid: String(Math.floor(100000 + Math.random() * 900000)),
+            badge: '⚡',
+            createdAt: Date.now()
+          };
+          localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(userProfile));
+        }
+
+        favoriteGuideIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAV_GUIDES) || '[]');
+        favoriteSiteIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAV_SITES) || '[]');
+        customSites = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_SITES) || '[]');
+        siteOverrides = JSON.parse(localStorage.getItem(STORAGE_KEYS.SITE_OVERRIDES) || '{}');
+        readHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]');
+      } catch (e) {
+        console.error('读取本地存储失败，使用内存默认状态:', e);
+        userProfile = { nickname: generateRandomCodename(), uid: '884210', badge: '⚡' };
+        favoriteGuideIds = [];
+        favoriteSiteIds = [];
+        customSites = [];
+        siteOverrides = {};
+        readHistory = [];
+      }
+    }
+
+    function persistProfile() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(userProfile));
+      } catch (e) {}
+    }
+
+    function persistFavorites() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.FAV_GUIDES, JSON.stringify(favoriteGuideIds));
+        localStorage.setItem(STORAGE_KEYS.FAV_SITES, JSON.stringify(favoriteSiteIds));
+      } catch (e) {}
+    }
+
+    function persistCustomSites() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_SITES, JSON.stringify(customSites));
+        localStorage.setItem(STORAGE_KEYS.SITE_OVERRIDES, JSON.stringify(siteOverrides));
+      } catch (e) {
+        showToast('提示：浏览器存储空间已满，部分大图可能无法持久化');
+      }
+    }
+
+    function persistHistory() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(readHistory));
+      } catch (e) {}
+    }
+
+    function getAllSites() {
+      const mergedDefaults = defaultSitesData.map(site => {
+        if (siteOverrides[site.id]) {
+          return { ...site, ...siteOverrides[site.id] };
+        }
+        return site;
+      });
+      return [...customSites, ...mergedDefaults];
+    }
+
+    // ==========================================
+    // 3. 同步更新全站用户身份 UI
+    // ==========================================
+    function syncProfileUI() {
+      if (!userProfile) return;
+      document.getElementById('header-nickname').textContent = userProfile.nickname;
+      document.getElementById('header-avatar-icon').textContent = userProfile.badge || '⚡';
+      document.getElementById('hero-nickname').textContent = userProfile.nickname;
+      document.getElementById('mine-nickname').textContent = userProfile.nickname;
+      document.getElementById('mine-uid').textContent = `#${userProfile.uid}`;
+      document.getElementById('mine-avatar-display').textContent = userProfile.badge || '⚡';
+
+      // 更新统计数字
+      document.getElementById('home-stat-guides').textContent = favoriteGuideIds.length;
+      document.getElementById('home-stat-sites').textContent = favoriteSiteIds.length;
+      document.getElementById('home-stat-uid').textContent = `#${userProfile.uid}`;
+
+      document.getElementById('mine-stat-guides').textContent = favoriteGuideIds.length;
+      document.getElementById('mine-stat-sites').textContent = favoriteSiteIds.length;
+      document.getElementById('mine-stat-history').textContent = readHistory.length;
+
+      // 渲染徽章选择器
+      const badgeContainer = document.getElementById('badge-selector');
+      if (badgeContainer) {
+        badgeContainer.innerHTML = TACTICAL_BADGES.map(b => {
+          const active = b === userProfile.badge;
+          return `
+            <button onclick="selectBadge('${b}')" class="w-7 h-7 rounded-lg flex items-center justify-center text-sm transition ${active ? 'bg-chb-accent/20 border border-chb-accent scale-110' : 'bg-chb-bg border border-chb-border hover:border-slate-500'}">
+              ${b}
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function selectBadge(badge) {
+      userProfile.badge = badge;
+      persistProfile();
+      syncProfileUI();
+      showToast(`已切换战术徽章 ${badge}`);
+    }
+
+    // ==========================================
+    // 4. 随时改名弹窗逻辑
+    // ==========================================
+    function openRenameModal() {
+      const input = document.getElementById('rename-input');
+      input.value = userProfile.nickname;
+      document.getElementById('rename-modal').classList.remove('hidden');
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 60);
+    }
+
+    function closeRenameModal() {
+      document.getElementById('rename-modal').classList.add('hidden');
+    }
+
+    function fillRandomNicknameInput() {
+      const input = document.getElementById('rename-input');
+      input.value = generateRandomCodename();
+    }
+
+    function saveNickname() {
+      const input = document.getElementById('rename-input');
+      const newName = input.value.trim();
+      if (!newName) {
+        showToast('代号不能为空，请输入名字或点击随机生成');
+        return;
+      }
+      userProfile.nickname = newName;
+      persistProfile();
+      syncProfileUI();
+      closeRenameModal();
+      showToast(`代号已更新为：${newName}`);
+    }
+
+    // ==========================================
+    // 5. 四大分区切换逻辑
+    // ==========================================
+    function switchTab(tabName) {
+      currentTab = tabName;
+
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabName) {
+          btn.classList.add('bg-chb-accent', 'text-slate-950', 'shadow-md');
+          btn.classList.remove('text-slate-400', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-chb-accent', 'text-slate-950', 'shadow-md');
+          btn.classList.add('text-slate-400', 'hover:text-white');
+        }
+      });
+
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabName) {
+          btn.classList.add('text-chb-accent');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('text-chb-accent');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      if (tabName === 'mine') {
+        renderMineSection();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 6. 主页渲染 (传送门 + 公告 + 热门攻略)
+    // ==========================================
+    function renderHomeQuickLinks() {
+      const container = document.getElementById('home-quick-links');
+      const sites = getAllSites().slice(0, 4);
+      container.innerHTML = sites.map((site, idx) => `
+        <a href="${site.url}" target="_blank" rel="noopener noreferrer"
+           class="group bg-chb-card hover:bg-chb-cardHover border border-chb-border hover:border-chb-accent/60 rounded-2xl p-4 transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-chb-surface text-chb-accent border border-chb-border">PORTAL 0${idx + 1}</span>
+              <span class="text-[11px] text-chb-muted group-hover:text-chb-accent flex items-center gap-1">
+                新标签页
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </span>
+            </div>
+            <h4 class="font-extrabold text-sm text-white group-hover:text-chb-accent transition-colors line-clamp-1">${site.name}</h4>
+            <p class="text-xs text-chb-muted mt-1.5 line-clamp-2 leading-relaxed">${site.description}</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-chb-border/70 flex items-center justify-between text-[11px] font-bold text-slate-300 group-hover:text-chb-accent">
+            <span>独立窗口启动</span>
+            <span>ENTER →</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function filterNews(cat) {
+      currentNewsCat = cat;
+      document.querySelectorAll('.news-cat-btn').forEach(btn => {
+        if (btn.dataset.newsCat === cat) {
+          btn.className = 'news-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-chb-accent text-slate-950';
+        } else {
+          btn.className = 'news-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-chb-surface text-slate-300 hover:text-white';
+        }
+      });
+      renderNews();
+    }
+
+    function renderNews() {
+      const list = document.getElementById('news-list');
+      const filtered = currentNewsCat === 'all' ? newsData : newsData.filter(n => n.category === currentNewsCat);
+      list.innerHTML = filtered.map(item => `
+        <div onclick="openNewsModal(${item.id})" class="py-3 flex items-center justify-between gap-3 cursor-pointer group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold ${item.category === '公告' ? 'bg-chb-accent/15 text-chb-accent' : item.category === '活动' ? 'bg-chb-orange/15 text-chb-orange' : 'bg-cyan-500/15 text-cyan-400'}">
+              ${item.category}
+            </span>
+            ${item.hot ? '<span class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-black bg-rose-500/20 text-rose-400">HOT</span>' : ''}
+            <p class="text-xs sm:text-sm font-bold text-slate-200 group-hover:text-chb-accent truncate transition-colors">
+              ${item.title}
+            </p>
+          </div>
+          <span class="shrink-0 text-[11px] text-chb-muted font-mono">${item.date}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderHomeFeaturedGuides() {
+      const container = document.getElementById('home-featured-guides');
+      const featured = guidesData.slice(0, 3);
+      container.innerHTML = featured.map(g => {
+        const isFav = favoriteGuideIds.includes(g.id);
+        return `
+          <div class="p-3 rounded-xl bg-chb-surface/90 hover:bg-chb-cardHover border border-chb-border flex items-center justify-between gap-3 transition">
+            <div onclick="openGuideModal(${g.id})" class="min-w-0 flex-1 cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-chb-accent/15 text-chb-accent">${g.category}</span>
+                <span class="text-[11px] text-chb-muted">👁 ${g.views}</span>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-slate-100 hover:text-chb-accent truncate mt-1">${g.title}</p>
+            </div>
+            <button onclick="toggleFavoriteGuide(${g.id}, event)"
+                    class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-extrabold border transition ${isFav ? 'bg-amber-400/15 border-amber-400/50 text-amber-300' : 'bg-chb-bg border-chb-border text-slate-400 hover:text-chb-accent hover:border-chb-accent/50'}">
+              ${isFav ? '★ 已收藏' : '☆ 收藏'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 7. 攻略区渲染与收藏逻辑
+    // ==========================================
+    function filterGuides(cat) {
+      currentGuideCat = cat;
+      document.querySelectorAll('.guide-cat-btn').forEach(btn => {
+        if (btn.dataset.guideCat === cat) {
+          btn.className = 'guide-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-chb-accent text-slate-950 whitespace-nowrap';
+        } else {
+          btn.className = 'guide-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-chb-surface text-slate-300 hover:text-white whitespace-nowrap';
+        }
+      });
+      renderGuides();
+    }
+
+    function renderGuides() {
+      const keyword = (document.getElementById('guide-search')?.value || '').trim().toLowerCase();
+      const grid = document.getElementById('guides-grid');
+      const filtered = guidesData.filter(g => {
+        const matchCat = currentGuideCat === 'all' || g.category === currentGuideCat;
+        const matchKw = !keyword || g.title.toLowerCase().includes(keyword) || g.summary.toLowerCase().includes(keyword);
+        return matchCat && matchKw;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-chb-muted text-sm">未找到匹配的攻略内容，请尝试更换搜索词</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(g => {
+        const isFav = favoriteGuideIds.includes(g.id);
+        return `
+          <article class="bg-chb-card hover:bg-chb-cardHover border border-chb-border hover:border-chb-accent/50 rounded-2xl p-5 flex flex-col justify-between transition-all group">
+            <div onclick="openGuideModal(${g.id})" class="cursor-pointer">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-chb-accent/15 text-chb-accent">${g.category}</span>
+                <span class="text-[11px] font-semibold text-chb-muted bg-chb-bg px-2 py-0.5 rounded border border-chb-border">${g.difficulty}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white group-hover:text-chb-accent transition-colors leading-snug">
+                ${g.title}
+              </h3>
+              <p class="text-xs text-chb-muted mt-2.5 line-clamp-3 leading-relaxed">
+                ${g.summary}
+              </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-chb-border/80 flex items-center justify-between gap-2">
+              <div class="text-[11px] text-chb-muted">
+                <span>${g.author}</span> · <span>👁 ${g.views}</span>
+              </div>
+              <button onclick="toggleFavoriteGuide(${g.id}, event)"
+                      class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition flex items-center gap-1 ${isFav ? 'bg-amber-400/15 border-amber-400/50 text-amber-300' : 'bg-chb-surface border-chb-border text-slate-300 hover:text-chb-accent hover:border-chb-accent/50'}">
+                <span>${isFav ? '★ 已收藏' : '☆ 收藏攻略'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleFavoriteGuide(id, event) {
+      if (event) event.stopPropagation();
+      const idx = favoriteGuideIds.indexOf(id);
+      if (idx > -1) {
+        favoriteGuideIds.splice(idx, 1);
+        showToast('已从本地收藏夹移除该攻略');
+      } else {
+        favoriteGuideIds.unshift(id);
+        showToast('★ 已收藏攻略并保存至本地「我的」');
+      }
+      persistFavorites();
+      syncProfileUI();
+      renderGuides();
+      renderHomeFeaturedGuides();
+      if (currentTab === 'mine') renderMineSection();
+    }
+
+    // ==========================================
+    // 8. 简介区渲染与收藏站点逻辑 (严格 target="_blank")
+    // ==========================================
+    function renderSites() {
+      const grid = document.getElementById('sites-grid');
+      const allSites = getAllSites();
+      grid.innerHTML = allSites.map((site, index) => {
+        const isFav = favoriteSiteIds.includes(site.id);
+        return `
+          <div class="bg-chb-card border border-chb-border hover:border-chb-accent/60 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xl transition-all group">
+            <div>
+              <!-- 站点截图/主题封面预览 -->
+              <div class="relative aspect-video bg-chb-bg overflow-hidden border-b border-chb-border">
+                <img src="${site.screenshot}" alt="${site.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md border border-chb-border text-chb-accent text-[11px] font-extrabold">
+                    #0${index + 1} · ${site.tag || '官方站点'}
+                  </span>
+                </div>
+                <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                  <button onclick="toggleFavoriteSite('${site.id}')" title="收藏此站点到「我的」"
+                          class="px-2.5 py-1 rounded-lg backdrop-blur-md border text-[11px] font-extrabold transition ${isFav ? 'bg-amber-400/25 border-amber-400 text-amber-300' : 'bg-slate-950/85 border-chb-border text-slate-300 hover:text-chb-accent'}">
+                    ${isFav ? '★ 已收藏' : '☆ 收藏'}
+                  </button>
+                </div>
+              </div>
+
+              <!-- 名称与简介内容 -->
+              <div class="p-5 space-y-2.5">
+                <h3 class="text-base sm:text-lg font-black text-white group-hover:text-chb-accent transition-colors leading-snug">
+                  ${site.name}
+                </h3>
+                <p class="text-xs font-mono text-chb-muted truncate">${site.url}</p>
+                <div class="bg-chb-surface/90 border border-chb-border rounded-xl p-3.5">
+                  <div class="text-[11px] font-bold text-chb-orange mb-1">【官方站点简介】</div>
+                  <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    ${site.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 底部操作栏：新标签页跳转 -->
+            <div class="px-5 pb-5 pt-1 flex items-center gap-2.5">
+              <a href="${site.url}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 py-2.5 px-4 rounded-xl bg-chb-accent hover:bg-chb-accentDark text-slate-950 font-extrabold text-xs sm:text-sm text-center transition-all shadow-lg shadow-chb-accent/15 flex items-center justify-center gap-2">
+                <span>访问站点（新标签页打开）</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFavoriteSite(siteId) {
+      const idx = favoriteSiteIds.indexOf(siteId);
+      if (idx > -1) {
+        favoriteSiteIds.splice(idx, 1);
+        showToast('已取消收藏该站点');
+      } else {
+        favoriteSiteIds.unshift(siteId);
+        showToast('★ 已收藏站点至本地「我的」快捷入口');
+      }
+      persistFavorites();
+      syncProfileUI();
+      renderSites();
+      if (currentTab === 'mine') renderMineSection();
+    }
+
+    // ==========================================
+    // 9. 「我的」分区：渲染收藏的攻略、收藏的站点、浏览足迹
+    // ==========================================
+    function renderMineSection() {
+      syncProfileUI();
+
+      // 1. 我收藏的攻略
+      const guidesContainer = document.getElementById('mine-saved-guides');
+      if (favoriteGuideIds.length === 0) {
+        guidesContainer.innerHTML = `
+          <div class="py-10 text-center border border-dashed border-chb-border rounded-xl space-y-2">
+            <p class="text-xs sm:text-sm text-chb-muted">你还没有收藏任何攻略哦</p>
+            <button onclick="switchTab('guides')" class="px-4 py-1.5 rounded-lg bg-chb-accent/15 text-chb-accent text-xs font-bold hover:bg-chb-accent/25 transition">
+              去攻略库逛逛 →
+            </button>
+          </div>
+        `;
+      } else {
+        guidesContainer.innerHTML = favoriteGuideIds.map(id => {
+          const g = guidesData.find(item => item.id === id);
+          if (!g) return '';
+          return `
+            <div class="p-3.5 rounded-xl bg-chb-surface hover:bg-chb-cardHover border border-chb-border flex items-center justify-between gap-3 transition">
+              <div onclick="openGuideModal(${g.id})" class="min-w-0 flex-1 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-chb-accent/15 text-chb-accent">${g.category}</span>
+                  <span class="text-[11px] text-chb-muted">${g.difficulty}</span>
+                </div>
+                <h4 class="text-xs sm:text-sm font-extrabold text-white hover:text-chb-accent truncate mt-1">${g.title}</h4>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openGuideModal(${g.id})" class="px-2.5 py-1.5 rounded-lg bg-chb-bg border border-chb-border text-xs font-bold text-slate-200 hover:border-chb-accent hover:text-chb-accent">
+                  阅读
+                </button>
+                <button onclick="toggleFavoriteGuide(${g.id}, event)" title="取消收藏" class="p-1.5 rounded-lg bg-chb-bg border border-chb-border text-rose-400 hover:bg-rose-500/15">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. 我收藏的站点
+      const sitesContainer = document.getElementById('mine-saved-sites');
+      const allSites = getAllSites();
+      if (favoriteSiteIds.length === 0) {
+        sitesContainer.innerHTML = `
+          <div class="py-6 text-center border border-dashed border-chb-border rounded-xl space-y-2">
+            <p class="text-xs text-chb-muted">暂无收藏的关联站点</p>
+            <button onclick="switchTab('about')" class="text-xs font-bold text-cyan-400 hover:underline">去简介区收藏常用站点 →</button>
+          </div>
+        `;
+      } else {
+        sitesContainer.innerHTML = favoriteSiteIds.map(siteId => {
+          const site = allSites.find(s => s.id === siteId);
+          if (!site) return '';
+          return `
+            <div class="p-3 rounded-xl bg-chb-surface border border-chb-border flex items-center justify-between gap-2.5">
+              <div class="min-w-0 flex-1">
+                <p class="text-xs sm:text-sm font-bold text-white truncate">${site.name}</p>
+                <p class="text-[10px] font-mono text-chb-muted truncate">${site.url}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="${site.url}" target="_blank" rel="noopener noreferrer"
+                   class="px-2.5 py-1.5 rounded-lg bg-chb-accent text-slate-950 font-extrabold text-[11px] hover:bg-chb-accentDark">
+                  访问 ↗
+                </a>
+                <button onclick="toggleFavoriteSite('${site.id}')" title="移除收藏" class="p-1.5 rounded-lg bg-chb-bg text-slate-400 hover:text-rose-400">
+                  ✕
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. 最近浏览足迹
+      const historyContainer = document.getElementById('mine-history-list');
+      if (readHistory.length === 0) {
+        historyContainer.innerHTML = `<p class="text-xs text-chb-muted py-4 text-center">暂无最近阅读记录</p>`;
+      } else {
+        historyContainer.innerHTML = readHistory.slice(0, 5).map(h => `
+          <div onclick="${h.type === 'guide' ? `openGuideModal(${h.id})` : `openNewsModal(${h.id})`}"
+               class="p-2.5 rounded-lg bg-chb-surface/70 hover:bg-chb-surface border border-chb-border/60 flex items-center justify-between gap-2 cursor-pointer transition">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-[10px] px-1.5 py-0.5 rounded ${h.type === 'guide' ? 'bg-chb-accent/15 text-chb-accent' : 'bg-chb-orange/15 text-chb-orange'} font-bold shrink-0">
+                ${h.type === 'guide' ? '攻略' : '公告'}
+              </span>
+              <span class="text-xs text-slate-200 truncate">${h.title}</span>
+            </div>
+            <span class="text-[10px] text-chb-muted shrink-0 font-mono">${h.time}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function recordHistory(id, type, title) {
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      readHistory = readHistory.filter(item => !(item.id === id && item.type === type));
+      readHistory.unshift({ id, type, title, time: timeStr });
+      if (readHistory.length > 15) readHistory.pop();
+      persistHistory();
+      syncProfileUI();
+    }
+
+    function clearHistoryOnly() {
+      readHistory = [];
+      persistHistory();
+      renderMineSection();
+      showToast('已清空最近阅读足迹');
+    }
+
+    // ==========================================
+    // 10. 详情弹窗 & 添加站点弹窗 & 重置数据确认
+    // ==========================================
+    function openNewsModal(id) {
+      const item = newsData.find(n => n.id === id);
+      if (!item) return;
+      recordHistory(item.id, 'news', item.title);
+      document.getElementById('modal-badge').textContent = item.category;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-meta').textContent = `发布日期：${item.date} · CHB官方运营团队`;
+      document.getElementById('modal-body').innerHTML = item.content.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('modal-fav-btn').classList.add('hidden');
+      document.getElementById('reader-modal').classList.remove('hidden');
+    }
+
+    function openGuideModal(id) {
+      const g = guidesData.find(item => item.id === id);
+      if (!g) return;
+      recordHistory(g.id, 'guide', g.title);
+      document.getElementById('modal-badge').textContent = `${g.category} · ${g.difficulty}`;
+      document.getElementById('modal-title').textContent = g.title;
+      document.getElementById('modal-meta').textContent = `作者：${g.author} · 阅读量：${g.views}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-chb-bg border border-chb-border text-xs text-chb-muted mb-3">
+          <strong class="text-slate-200">核心摘要：</strong>${g.summary}
+        </div>
+        ${g.content.map(p => `<p>${p}</p>`).join('')}
+      `;
+
+      const favBtn = document.getElementById('modal-fav-btn');
+      favBtn.classList.remove('hidden');
+      const refreshModalFavBtn = () => {
+        const isFav = favoriteGuideIds.includes(g.id);
+        if (isFav) {
+          favBtn.textContent = '★ 已收藏到本地（点击取消）';
+          favBtn.className = 'px-4 py-2 rounded-xl bg-amber-400/15 border border-amber-400/50 text-amber-300 text-xs font-extrabold transition';
+        } else {
+          favBtn.textContent = '☆ 收藏此攻略到本地';
+          favBtn.className = 'px-4 py-2 rounded-xl bg-chb-surface border border-chb-border text-chb-accent hover:border-chb-accent text-xs font-extrabold transition';
+        }
+      };
+      refreshModalFavBtn();
+      favBtn.onclick = () => {
+        toggleFavoriteGuide(g.id);
+        refreshModalFavBtn();
+      };
+
+      document.getElementById('reader-modal').classList.remove('hidden');
+    }
+
+    function closeReaderModal() {
+      document.getElementById('reader-modal').classList.add('hidden');
+    }
+
+    // 录入新站点 / 编辑现有站点弹窗
+    function openAddSiteModal() {
+      document.getElementById('site-modal-heading').textContent = '录入新站点与截图简介';
+      document.getElementById('edit-site-id').value = '';
+      document.getElementById('input-site-name').value = '';
+      document.getElementById('input-site-url').value = '';
+      document.getElementById('input-site-desc').value = '';
+      document.getElementById('input-site-img').value = '';
+      document.getElementById('upload-preview-box').classList.add('hidden');
+      uploadedImageDataUrl = '';
+      document.getElementById('add-site-modal').classList.remove('hidden');
+    }
+
+    function openEditSiteModal(siteId) {
+      const site = getAllSites().find(s => s.id === siteId);
+      if (!site) return;
+      document.getElementById('site-modal-heading').textContent = '编辑站点简介 / 上传实机截图';
+      document.getElementById('edit-site-id').value = site.id;
+      document.getElementById('input-site-name').value = site.name;
+      document.getElementById('input-site-url').value = site.url;
+      document.getElementById('input-site-desc').value = site.description;
+      document.getElementById('input-site-img').value = '';
+      uploadedImageDataUrl = site.screenshot || '';
+      if (uploadedImageDataUrl) {
+        document.getElementById('upload-preview-img').src = uploadedImageDataUrl;
+        document.getElementById('upload-preview-box').classList.remove('hidden');
+      } else {
+        document.getElementById('upload-preview-box').classList.add('hidden');
+      }
+      document.getElementById('add-site-modal').classList.remove('hidden');
+    }
+
+    function closeAddSiteModal() {
+      document.getElementById('add-site-modal').classList.add('hidden');
+    }
+
+    function clearUploadedPreview() {
+      uploadedImageDataUrl = '';
+      document.getElementById('input-site-img').value = '';
+      document.getElementById('upload-preview-box').classList.add('hidden');
+    }
+
+    function previewUploadedImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        // 自动压缩图片尺寸以适配 localStorage 容量
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 800;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedImageDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('upload-preview-img').src = uploadedImageDataUrl;
+          document.getElementById('upload-preview-box').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function autoGenerateDesc() {
+      const name = document.getElementById('input-site-name').value.trim();
+      if (!name) {
+        showToast('请先输入网站名称，再点击生成简介');
+        return;
+      }
+      document.getElementById('input-site-desc').value =
+        `【${name}】是 CHB 游戏矩阵旗下的精选关联站点，为玩家提供专属网页互动体验与数据支持。点击下方访问按钮即可在新标签页中独立开启浏览，安全便捷不覆盖官网。`;
+      showToast('已生成官方风格简介！');
+    }
+
+    function saveNewSite() {
+      const editId = document.getElementById('edit-site-id').value;
+      const name = document.getElementById('input-site-name').value.trim();
+      let url = document.getElementById('input-site-url').value.trim();
+      const desc = document.getElementById('input-site-desc').value.trim();
+
+      if (!name || !url || !desc) {
+        showToast('请完整填写网站名称、跳转链接和简介');
+        return;
+      }
+      if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+      }
+
+      if (editId) {
+        // 编辑现有站点（区分预置站点或自定义站点）
+        const customIdx = customSites.findIndex(s => s.id === editId);
+        if (customIdx > -1) {
+          customSites[customIdx] = {
+            ...customSites[customIdx],
+            name,
+            url,
+            description: desc,
+            screenshot: uploadedImageDataUrl || customSites[customIdx].screenshot
+          };
+        } else {
+          const baseSite = defaultSitesData.find(s => s.id === editId);
+          siteOverrides[editId] = {
+            name,
+            url,
+            description: desc,
+            screenshot: uploadedImageDataUrl || (baseSite ? baseSite.screenshot : '')
+          };
+        }
+        persistCustomSites();
+        renderSites();
+        renderHomeQuickLinks();
+        if (currentTab === 'mine') renderMineSection();
+        closeAddSiteModal();
+        showToast('站点简介与截图已更新并保存到本地！');
+        return;
+      }
+
+      const screenshot = uploadedImageDataUrl || createThemeCoverSvg('lab', name, url.replace(/^https?:\/\//, ''));
+      const newSite = {
+        id: 'site-custom-' + Date.now(),
+        name,
+        url,
+        tag: '自定义站点 · 官方',
+        description: desc,
+        screenshot
+      };
+
+      customSites.unshift(newSite);
+      persistCustomSites();
+
+      clearUploadedPreview();
+      renderSites();
+      renderHomeQuickLinks();
+      closeAddSiteModal();
+      showToast('已发布至「简介」区并保存到本地！');
+    }
+
+    // 重置本地数据确认框
+    function openResetConfirmModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+    function closeResetConfirmModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+    function confirmResetAllData() {
+      Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+      closeResetConfirmModal();
+      initLocalState();
+      syncProfileUI();
+      renderHomeQuickLinks();
+      renderHomeFeaturedGuides();
+      renderGuides();
+      renderSites();
+      renderMineSection();
+      showToast(`已重置！分配全新代号：${userProfile.nickname}`);
+    }
+
+    // 全局轻提示
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // 启动初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      initLocalState();
+      syncProfileUI();
+      switchTab('home');
+      renderHomeQuickLinks();
+      renderNews();
+      renderHomeFeaturedGuides();
+      renderGuides();
+      renderSites();
+    });
+  </script>
+</body>
+</html>
