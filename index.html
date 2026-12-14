@@ -478,7 +478,41 @@
       </button>
     </div>
   </nav>
+  
+    <!-- ==========================================
+       弹窗 1：修改虚拟指挥官代号
+       ========================================== -->
+  <div id="rename-modal" onclick="if(event.target===this) closeRenameModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-chb-card border border-chb-border rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 animate-panel">
+      <div class="flex items-center justify-between pb-3 border-b border-chb-border">
+        <h3 class="text-lg font-black text-white flex items-center gap-2">
+          <span class="text-chb-accent">✎</span>
+          修改虚拟指挥官代号
+        </h3>
+        <button onclick="closeRenameModal()" class="p-1.5 rounded-lg bg-chb-surface text-slate-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
 
+      <div class="space-y-2.5">
+        <label class="block text-xs font-bold text-slate-300">输入新的指挥官名称（保存在当前设备）</label>
+        <div class="flex gap-2">
+          <input type="text" id="rename-input" maxlength="20" onkeydown="if(event.key==='Enter') saveNickname()"
+                 placeholder="例如：CHB_夜枭777"
+                 class="flex-1 bg-chb-bg border border-chb-border focus:border-chb-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+          <button type="button" onclick="fillRandomNicknameInput()"
+                  class="px-3 py-2.5 rounded-xl bg-chb-surface hover:bg-chb-cardHover border border-chb-border text-chb-accent text-xs font-bold shrink-0">
+            🎲 随机
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-2 flex items-center justify-end gap-3">
+        <button onclick="closeRenameModal()" class="px-4 py-2 rounded-xl bg-chb-surface text-slate-300 text-xs font-bold">取消</button>
+        <button onclick="saveNickname()" class="px-5 py-2 rounded-xl bg-chb-accent hover:bg-chb-accentDark text-slate-950 text-xs font-extrabold">保存代号</button>
+      </div>
+    </div>
+  </div>5
   <!-- ==========================================
        弹窗 3：补充/编辑子网站与截图简介 (本地持久化保存)
        ========================================== -->
