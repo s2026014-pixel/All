@@ -123,6 +123,14 @@
 
       <!-- 右侧免登录虚拟身份胶囊 (支持随时改名) -->
       <div class="flex items-center gap-2 min-w-0">
+                <!-- 多语言切换器 -->
+        <select id="chb-lang-select" onchange="changeSiteLang(this.value)" title="切换语言 / Language"
+                class="bg-chb-surface hover:bg-chb-card border border-chb-border hover:border-chb-accent/60 rounded-full px-2.5 py-1 text-[11px] font-bold text-slate-200 outline-none cursor-pointer transition">
+          <option value="zh-CN">🌐 简中</option>
+          <option value="zh-TW">🌐 繁體</option>
+          <option value="en">🌐 EN</option>
+          <option value="ja">🌐 日本語</option>
+        </select>
         <div onclick="openRenameModal()" title="点击随时修改您的虚拟指挥官代号"
              class="group flex items-center gap-2 bg-chb-surface hover:bg-chb-card border border-chb-border hover:border-chb-accent/60 rounded-full pl-2 pr-3 py-1 cursor-pointer transition-all max-w-[190px] sm:max-w-[230px]">
           <span id="header-avatar-icon" class="w-6 h-6 rounded-full bg-chb-accent/15 text-chb-accent flex items-center justify-center text-xs font-black shrink-0">
@@ -1881,6 +1889,53 @@
       renderGuides();
       renderSites();
     });
+  </script>
+    <!-- ==========================================
+       多语言自动翻译引擎 (支持简中 / 繁體 / EN / 日本語)
+       ========================================== -->
+  <div id="google_translate_element" class="hidden"></div>
+  <style>
+    .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+    body { top: 0px !important; }
+    font { background-color: transparent !important; box-shadow: none !important; }
+  </style>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'zh-CN',
+        includedLanguages: 'zh-CN,zh-TW,en,ja',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    function changeSiteLang(lang) {
+      localStorage.setItem('chb_site_lang', lang);
+      if (lang === 'zh-CN') {
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + location.hostname + ';';
+        location.reload();
+        return;
+      }
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = lang;
+        combo.dispatchEvent(new Event('change'));
+      } else {
+        document.cookie = `googtrans=/zh-CN/${lang}; path=/;`;
+        location.reload();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedLang = localStorage.getItem('chb_site_lang') || 'zh-CN';
+      const sel = document.getElementById('chb-lang-select');
+      if (sel) sel.value = savedLang;
+      if (savedLang !== 'zh-CN') {
+        document.cookie = `googtrans=/zh-CN/${savedLang}; path=/;`;
+      }
+    });
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
   </script>
 </body>
 </html>
