@@ -13,7 +13,7 @@
         extend: {
           fontFamily: {
             sans: ['"Noto Sans SC"', 'Inter', 'system-ui', 'sans-serif'],
-          },
+          }
           colors: {
             chb: {
               bg: '#080b12',
@@ -1890,59 +1890,88 @@
     });
   </script>
   <!-- ==========================================
-       原生纯净多语言引擎 (零横幅 / 秒级切换简中·繁體·EN)
+       原生纯净多语言引擎 (整句精准映射 · 修复版)
        ========================================== -->
   <script>
-    const I18N_STATIC = {
-      'zh-CN': {
-        nav_home: '主页', nav_guides: '攻略', nav_about: '简介', nav_mine: '我的'
-      },
-      'zh-TW': {
-        nav_home: '主頁', nav_guides: '攻略', nav_about: '簡介', nav_mine: '我的'
-      },
-      'en': {
-        nav_home: 'Home', nav_guides: 'Guides', nav_about: 'Sites', nav_mine: 'Profile'
-      }
+    const I18N_NAV = {
+      'zh-CN': { home: '主页', guides: '攻略', about: '简介', mine: '我的' },
+      'zh-TW': { home: '主頁', guides: '攻略', about: '簡介', mine: '我的' },
+      'en':    { home: 'Home', guides: 'Guides', about: 'Sites', mine: 'Profile' }
     };
 
+    // 按完整短语优先排序，避免长句中间被局部词汇误替换
     const I18N_PHRASES = {
       'zh-TW': [
         ['免登录即刻畅游 · 本地数据自动云感存档', '免登入即刻暢遊 · 本地數據自動雲感存檔'],
         ['欢迎回来，', '歡迎回來，'],
         ['CHB 官方游戏综合门户', 'CHB 官方遊戲綜合門戶'],
+        ['无需注册账号，系统已为您分配专属虚拟指挥官代号。您的所有攻略收藏、常用站点与浏览足迹均安全存储在本地浏览器中。所有子站点均采用新标签页独立开启，绝不中断当前浏览。', '無需註冊帳號，系統已為您分配專屬虛擬指揮官代號。您的所有攻略收藏、常用站點與瀏覽足跡均安全存儲在本地瀏覽器中。所有子站點均採用新分頁獨立開啟，絕不中斷當前瀏覽。'],
         ['进入站点简介矩阵', '進入站點簡介矩陣'],
         ['探索全游攻略库', '探索全遊攻略庫'],
         ['已收藏攻略', '已收藏攻略'], ['收藏子站点', '收藏子站點'], ['指挥官编号', '指揮官編號'],
+        ['本地已存 ›', '本地已存 ›'], ['新标签直达 ›', '新分頁直達 ›'], ['改名 ✎', '改名 ✎'],
         ['重点游戏与站点传送门', '重點遊戲與站點傳送門'],
+        ['全部 4 个站点简介 ↗', '全部 4 個站點簡介 ↗'],
         ['最新官方公告', '最新官方公告'], ['热门攻略精选', '熱門攻略精選'],
+        ['点击星标即可存入「我的」本地收藏夹', '點擊星標即可存入「我的」本地收藏夾'],
         ['CHB 全游攻略资料库', 'CHB 全遊攻略資料庫'],
+        ['点击卡片查看图文详情，点击「★ 收藏攻略」永久保存在本地「我的」分区', '點擊卡片查看圖文詳情，點擊「★ 收藏攻略」永久保存在本地「我的」分區'],
+        ['CHB 旗下站点矩阵 · 独立图文档案', 'CHB 旗下站點矩陣 · 獨立圖文檔案'],
         ['关联游戏与网站简介', '關聯遊戲與網站簡介'],
+        ['每个站点均配有实机还原封面预览与核心介绍。点击 「访问站点」 将在全新标签页打开，不会覆盖当前官网。', '每個站點均配有實機還原封面預覽與核心介紹。點擊 「訪問站點」 將在全新分頁打開，不會覆蓋當前官網。'],
+        ['修改名字 / 编辑代号', '修改名字 / 編輯代號'],
+        ['身份模式：免登录本地直连', '身份模式：免登入本地直連'],
+        ['切换战术徽章：', '切換戰術徽章：'],
+        ['我收藏的攻略', '我收藏的攻略'], ['前往攻略区添加 +', '前往攻略區添加 +'],
+        ['你还没有收藏任何攻略哦', '你還沒有收藏任何攻略哦'], ['去攻略库逛逛 →', '去攻略庫逛逛 →'],
+        ['我收藏的站点', '我收藏的站點'], ['站点矩阵 ›', '站點矩陣 ›'],
+        ['最近阅读足迹', '最近閱讀足跡'], ['清空足迹', '清空足跡'],
+        ['本地存储状态：已实时同步', '本地存儲狀態：已實時同步'],
+        ['所有数据保存在当前设备浏览器中', '所有數據保存在當前設備瀏覽器中'],
+        ['重置本地数据', '重置本地數據'],
+        ['访问站点（新标签页打开）', '訪問站點（新分頁開啟）'], ['官方站点简介', '官方站點簡介'],
+        ['独立窗口启动', '獨立視窗啟動'], ['新标签页', '新分頁'],
         ['全部攻略', '全部攻略'], ['新手入门', '新手入門'], ['进阶技巧', '進階技巧'],
         ['阵容搭配', '陣容搭配'], ['版本解析', '版本解析'], ['收藏攻略', '收藏攻略'],
-        ['已收藏', '已收藏'], ['独立窗口启动', '獨立視窗啟動'], ['新标签页', '新分頁'],
-        ['访问站点（新标签页打开）', '訪問站點（新分頁開啟）'], ['官方站点简介', '官方站點簡介'],
-        ['修改名字 / 编辑代号', '修改名字 / 編輯代號'], ['我收藏的攻略', '我收藏的攻略'],
-        ['我收藏的站点', '我收藏的站點'], ['最近阅读足迹', '最近閱讀足跡'], ['重置本地数据', '重置本地數據']
+        ['浏览足迹', '瀏覽足跡'], ['收藏站点', '收藏站點']
       ],
       'en': [
         ['免登录即刻畅游 · 本地数据自动云感存档', 'No Login Required · Auto Local Cloud Save'],
         ['欢迎回来，', 'Welcome back, '],
         ['CHB 官方游戏综合门户', 'CHB Official Tactical Game Hub'],
+        ['无需注册账号，系统已为您分配专属虚拟指挥官代号。您的所有攻略收藏、常用站点与浏览足迹均安全存储在本地浏览器中。所有子站点均采用新标签页独立开启，绝不中断当前浏览。', 'No account required. A custom Commander codename has been assigned to you. All saved guides, favorite portals, and reading history are stored locally in your browser. All sub-sites open in new tabs without interrupting your session.'],
         ['进入站点简介矩阵', 'Explore Game Sites'],
         ['探索全游攻略库', 'Browse Strategy Guides'],
         ['已收藏攻略', 'Saved Guides'], ['收藏子站点', 'Saved Sites'], ['指挥官编号', 'Commander ID'],
+        ['本地已存 ›', 'Saved Locally ›'], ['新标签直达 ›', 'New Tab ›'], ['改名 ✎', 'Rename ✎'],
         ['重点游戏与站点传送门', 'Featured Game Portals'],
+        ['全部 4 个站点简介 ↗', 'All 4 Game Sites ↗'],
         ['最新官方公告', 'Official Announcements'], ['热门攻略精选', 'Top Strategy Guides'],
+        ['点击星标即可存入「我的」本地收藏夹', 'Click the star icon to save guides to your local Profile'],
         ['CHB 全游攻略资料库', 'CHB Strategy Knowledge Base'],
+        ['点击卡片查看图文详情，点击「★ 收藏攻略」永久保存在本地「我的」分区', 'Click any card to read details, or click "★ Save Guide" to keep it in your local Profile.'],
+        ['CHB 旗下站点矩阵 · 独立图文档案', 'CHB PORTAL MATRIX · OFFICIAL ARCHIVES'],
         ['关联游戏与网站简介', 'Affiliated Games & Web Portals'],
+        ['每个站点均配有实机还原封面预览与核心介绍。点击 「访问站点」 将在全新标签页打开，不会覆盖当前官网。', 'Each portal includes a live interface preview and overview. Click "Visit Site" to launch in a new browser tab.'],
+        ['修改名字 / 编辑代号', 'Edit Codename'],
+        ['身份模式：免登录本地直连', 'Mode: No-Login Local Direct'],
+        ['切换战术徽章：', 'Tactical Badge:'],
+        ['我收藏的攻略', 'My Saved Guides'], ['前往攻略区添加 +', 'Add from Guides +'],
+        ['你还没有收藏任何攻略哦', 'No saved guides yet'], ['去攻略库逛逛 →', 'Browse Guides →'],
+        ['我收藏的站点', 'My Saved Sites'], ['站点矩阵 ›', 'All Sites ›'],
+        ['最近阅读足迹', 'Recent Reading History'], ['清空足迹', 'Clear'],
+        ['本地存储状态：已实时同步', 'Local Storage: Real-Time Synced'],
+        ['所有数据保存在当前设备浏览器中', 'All data is safely stored in this browser'],
+        ['重置本地数据', 'Reset Local Data'],
+        ['访问站点（新标签页打开）', 'Visit Site (Opens in New Tab)'], ['官方站点简介', 'OFFICIAL OVERVIEW'],
+        ['独立窗口启动', 'Launch in New Tab'], ['新标签页', 'New Tab'],
         ['全部攻略', 'All Guides'], ['新手入门', 'Beginner'], ['进阶技巧', 'Advanced'],
-        ['阵容搭配', 'Builds'], ['版本解析', 'Patch Notes'], ['收藏攻略', 'Save Guide'],
-        ['已收藏', 'Saved'], ['独立窗口启动', 'Launch in New Tab'], ['新标签页', 'New Tab'],
-        ['访问站点（新标签页打开）', 'Visit Site (New Tab)'], ['官方站点简介', 'Official Overview'],
-        ['修改名字 / 编辑代号', 'Edit Codename'], ['我收藏的攻略', 'My Saved Guides'],
-        ['我收藏的站点', 'My Saved Sites'], ['最近阅读足迹', 'Recent History'], ['重置本地数据', 'Reset Local Data'],
-        ['全部', 'All'], ['公告', 'News'], ['活动', 'Event'], ['更新', 'Update'],
-        ['入门推荐', 'Starter'], ['进阶必读', 'Must Read'], ['策略核心', 'Core Strategy'], ['版本前瞻', 'Preview']
+        ['阵容搭配', 'Builds'], ['版本解析', 'Patch Notes'],
+        ['☆ 收藏攻略', '☆ Save Guide'], ['★ 已收藏', '★ Saved'],
+        ['☆ 收藏', '☆ Save'], ['访问 ↗', 'Visit ↗'], ['更多 ›', 'More ›'],
+        ['浏览足迹', 'History'], ['收藏站点', 'Saved Sites'], ['收藏攻略', 'Saved Guides'],
+        ['入门推荐', 'Starter'], ['进阶必读', 'Must Read'], ['策略核心', 'Core Strategy'], ['版本前瞻', 'Preview'],
+        ['全部', 'All'], ['公告', 'News'], ['活动', 'Event'], ['更新', 'Update']
       ]
     };
 
@@ -1952,19 +1981,42 @@
       currentSiteLang = lang;
       localStorage.setItem('chb_site_lang', lang);
 
-      const dict = I18N_STATIC[lang] || I18N_STATIC['zh-CN'];
+      // 1. 精确替换顶部和底部导航按钮文本（兼容带 SVG 图标的按钮）
+      const navDict = I18N_NAV[lang] || I18N_NAV['zh-CN'];
       ['home', 'guides', 'about', 'mine'].forEach(key => {
-        document.querySelectorAll(`[data-nav="${key}"]`).forEach(el => {
-          const span = el.querySelector('span');
-          if (span) span.textContent = dict[`nav_${key}`];
-          else if (!el.querySelector('svg')) el.textContent = dict[`nav_${key}`];
+        document.querySelectorAll(`[data-nav="${key}"]`).forEach(btn => {
+          const span = btn.querySelector('span');
+          if (span) {
+            span.textContent = navDict[key];
+          } else {
+            // 保留按钮内的 svg 图标，只替换纯文本节点
+            Array.from(btn.childNodes).forEach(node => {
+              if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim()) {
+                node.nodeValue = ' ' + navDict[key];
+              }
+            });
+          }
         });
       });
 
+      // 2. 更新攻略搜索框占位符
+      const searchInput = document.getElementById('guide-search');
+      if (searchInput) {
+        searchInput.placeholder = lang === 'en'
+          ? 'Search guide titles or keywords...'
+          : (lang === 'zh-TW' ? '搜索攻略標題或關鍵詞...' : '搜索攻略标题或关键词...');
+      }
+
+      // 3. 整句优先替换页面文本节点
       if (lang !== 'zh-CN' && I18N_PHRASES[lang]) {
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
         let node;
         while ((node = walker.nextNode())) {
+          // 跳过导航按钮内部（上面已精确处理）和 script/style
+          const parentTag = node.parentElement ? node.parentElement.tagName : '';
+          if (parentTag === 'SCRIPT' || parentTag === 'STYLE' || parentTag === 'OPTION') continue;
+          if (node.parentElement && node.parentElement.closest('[data-nav]')) continue;
+
           let txt = node.nodeValue;
           if (!txt || !txt.trim()) continue;
           I18N_PHRASES[lang].forEach(([cn, target]) => {
@@ -1981,14 +2033,9 @@
         location.reload();
         return;
       }
+      // 先重置并重新渲染干净中文 DOM，再执行目标语言映射
       localStorage.setItem('chb_site_lang', lang);
-      renderHomeQuickLinks();
-      renderNews();
-      renderHomeFeaturedGuides();
-      renderGuides();
-      renderSites();
-      if (currentTab === 'mine') renderMineSection();
-      setTimeout(() => applyNativeTranslation(lang), 30);
+      location.reload();
     }
 
     const _origSwitchTab = switchTab;
@@ -2006,7 +2053,7 @@
       const sel = document.getElementById('chb-lang-select');
       if (sel) sel.value = currentSiteLang;
       if (currentSiteLang !== 'zh-CN') {
-        setTimeout(() => applyNativeTranslation(currentSiteLang), 80);
+        setTimeout(() => applyNativeTranslation(currentSiteLang), 60);
       }
     });
   </script>
