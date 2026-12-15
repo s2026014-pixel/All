@@ -1890,52 +1890,126 @@
       renderSites();
     });
   </script>
-    <!-- ==========================================
-       多语言自动翻译引擎 (支持简中 / 繁體 / EN / 日本語)
+  <!-- ==========================================
+       原生纯净多语言引擎 (零横幅 / 秒级切换简中·繁體·EN)
        ========================================== -->
-  <div id="google_translate_element" class="hidden"></div>
-  <style>
-    .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
-    body { top: 0px !important; }
-    font { background-color: transparent !important; box-shadow: none !important; }
-  </style>
   <script>
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'zh-CN',
-        includedLanguages: 'zh-CN,zh-TW,en,ja',
-        autoDisplay: false
-      }, 'google_translate_element');
+    const I18N_STATIC = {
+      'zh-CN': {
+        nav_home: '主页', nav_guides: '攻略', nav_about: '简介', nav_mine: '我的'
+      },
+      'zh-TW': {
+        nav_home: '主頁', nav_guides: '攻略', nav_about: '簡介', nav_mine: '我的'
+      },
+      'en': {
+        nav_home: 'Home', nav_guides: 'Guides', nav_about: 'Sites', nav_mine: 'Profile'
+      }
+    };
+
+    const I18N_PHRASES = {
+      'zh-TW': [
+        ['免登录即刻畅游 · 本地数据自动云感存档', '免登入即刻暢遊 · 本地數據自動雲感存檔'],
+        ['欢迎回来，', '歡迎回來，'],
+        ['CHB 官方游戏综合门户', 'CHB 官方遊戲綜合門戶'],
+        ['进入站点简介矩阵', '進入站點簡介矩陣'],
+        ['探索全游攻略库', '探索全遊攻略庫'],
+        ['已收藏攻略', '已收藏攻略'], ['收藏子站点', '收藏子站點'], ['指挥官编号', '指揮官編號'],
+        ['重点游戏与站点传送门', '重點遊戲與站點傳送門'],
+        ['最新官方公告', '最新官方公告'], ['热门攻略精选', '熱門攻略精選'],
+        ['CHB 全游攻略资料库', 'CHB 全遊攻略資料庫'],
+        ['关联游戏与网站简介', '關聯遊戲與網站簡介'],
+        ['全部攻略', '全部攻略'], ['新手入门', '新手入門'], ['进阶技巧', '進階技巧'],
+        ['阵容搭配', '陣容搭配'], ['版本解析', '版本解析'], ['收藏攻略', '收藏攻略'],
+        ['已收藏', '已收藏'], ['独立窗口启动', '獨立視窗啟動'], ['新标签页', '新分頁'],
+        ['访问站点（新标签页打开）', '訪問站點（新分頁開啟）'], ['官方站点简介', '官方站點簡介'],
+        ['修改名字 / 编辑代号', '修改名字 / 編輯代號'], ['我收藏的攻略', '我收藏的攻略'],
+        ['我收藏的站点', '我收藏的站點'], ['最近阅读足迹', '最近閱讀足跡'], ['重置本地数据', '重置本地數據']
+      ],
+      'en': [
+        ['免登录即刻畅游 · 本地数据自动云感存档', 'No Login Required · Auto Local Cloud Save'],
+        ['欢迎回来，', 'Welcome back, '],
+        ['CHB 官方游戏综合门户', 'CHB Official Tactical Game Hub'],
+        ['进入站点简介矩阵', 'Explore Game Sites'],
+        ['探索全游攻略库', 'Browse Strategy Guides'],
+        ['已收藏攻略', 'Saved Guides'], ['收藏子站点', 'Saved Sites'], ['指挥官编号', 'Commander ID'],
+        ['重点游戏与站点传送门', 'Featured Game Portals'],
+        ['最新官方公告', 'Official Announcements'], ['热门攻略精选', 'Top Strategy Guides'],
+        ['CHB 全游攻略资料库', 'CHB Strategy Knowledge Base'],
+        ['关联游戏与网站简介', 'Affiliated Games & Web Portals'],
+        ['全部攻略', 'All Guides'], ['新手入门', 'Beginner'], ['进阶技巧', 'Advanced'],
+        ['阵容搭配', 'Builds'], ['版本解析', 'Patch Notes'], ['收藏攻略', 'Save Guide'],
+        ['已收藏', 'Saved'], ['独立窗口启动', 'Launch in New Tab'], ['新标签页', 'New Tab'],
+        ['访问站点（新标签页打开）', 'Visit Site (New Tab)'], ['官方站点简介', 'Official Overview'],
+        ['修改名字 / 编辑代号', 'Edit Codename'], ['我收藏的攻略', 'My Saved Guides'],
+        ['我收藏的站点', 'My Saved Sites'], ['最近阅读足迹', 'Recent History'], ['重置本地数据', 'Reset Local Data'],
+        ['全部', 'All'], ['公告', 'News'], ['活动', 'Event'], ['更新', 'Update'],
+        ['入门推荐', 'Starter'], ['进阶必读', 'Must Read'], ['策略核心', 'Core Strategy'], ['版本前瞻', 'Preview']
+      ]
+    };
+
+    let currentSiteLang = localStorage.getItem('chb_site_lang') || 'zh-CN';
+
+    function applyNativeTranslation(lang) {
+      currentSiteLang = lang;
+      localStorage.setItem('chb_site_lang', lang);
+
+      const dict = I18N_STATIC[lang] || I18N_STATIC['zh-CN'];
+      ['home', 'guides', 'about', 'mine'].forEach(key => {
+        document.querySelectorAll(`[data-nav="${key}"]`).forEach(el => {
+          const span = el.querySelector('span');
+          if (span) span.textContent = dict[`nav_${key}`];
+          else if (!el.querySelector('svg')) el.textContent = dict[`nav_${key}`];
+        });
+      });
+
+      if (lang !== 'zh-CN' && I18N_PHRASES[lang]) {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        while ((node = walker.nextNode())) {
+          let txt = node.nodeValue;
+          if (!txt || !txt.trim()) continue;
+          I18N_PHRASES[lang].forEach(([cn, target]) => {
+            if (txt.includes(cn)) txt = txt.replaceAll(cn, target);
+          });
+          node.nodeValue = txt;
+        }
+      }
     }
 
     function changeSiteLang(lang) {
-      localStorage.setItem('chb_site_lang', lang);
       if (lang === 'zh-CN') {
-        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + location.hostname + ';';
+        localStorage.setItem('chb_site_lang', 'zh-CN');
         location.reload();
         return;
       }
-      const combo = document.querySelector('.goog-te-combo');
-      if (combo) {
-        combo.value = lang;
-        combo.dispatchEvent(new Event('change'));
-      } else {
-        document.cookie = `googtrans=/zh-CN/${lang}; path=/;`;
-        location.reload();
-      }
+      localStorage.setItem('chb_site_lang', lang);
+      renderHomeQuickLinks();
+      renderNews();
+      renderHomeFeaturedGuides();
+      renderGuides();
+      renderSites();
+      if (currentTab === 'mine') renderMineSection();
+      setTimeout(() => applyNativeTranslation(lang), 30);
     }
 
+    const _origSwitchTab = switchTab;
+    switchTab = function(tabName) {
+      _origSwitchTab(tabName);
+      if (currentSiteLang !== 'zh-CN') {
+        setTimeout(() => applyNativeTranslation(currentSiteLang), 30);
+      }
+    };
+
     window.addEventListener('DOMContentLoaded', () => {
-      const savedLang = localStorage.getItem('chb_site_lang') || 'zh-CN';
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + location.hostname + ';';
+
       const sel = document.getElementById('chb-lang-select');
-      if (sel) sel.value = savedLang;
-      if (savedLang !== 'zh-CN') {
-        document.cookie = `googtrans=/zh-CN/${savedLang}; path=/;`;
+      if (sel) sel.value = currentSiteLang;
+      if (currentSiteLang !== 'zh-CN') {
+        setTimeout(() => applyNativeTranslation(currentSiteLang), 80);
       }
     });
-  </script>
-  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
   </script>
 </body>
 </html>
