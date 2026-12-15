@@ -76,6 +76,15 @@
     .animate-panel {
       animation: fadeSlideUp 0.25s ease-out forwards;
     }
+        /* 强制修复深色模式下按钮与下拉框高对比度显示 */
+    .nav-btn.bg-chb-accent, a.bg-chb-accent, button.bg-chb-accent {
+      background-color: #00f0b5 !important;
+      color: #020617 !important;
+    }
+    #chb-lang-select {
+      background-color: #0f1623 !important;
+      color: #f1f5f9 !important;
+    }
   </style>
 </head>
 <body class="bg-tactical-grid min-h-screen flex flex-col pb-20 md:pb-8 selection:bg-chb-accent selection:text-slate-950">
